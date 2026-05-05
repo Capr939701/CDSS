@@ -93,3 +93,11 @@ function updateFooterTime() {
     }
 }
 
+/**
+ * Global navigation helper to avoid quote nesting issues in HTML attributes
+ * @param {string} url 
+ */
+function navTo(url) {
+    if (url) window.location.href = url;
+}
+

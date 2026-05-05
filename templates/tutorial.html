@@ -166,12 +166,12 @@
                 <h2><i class="fa fa-heartbeat"></i> CDSS</h2>
             </div>
             <ul class="nav">
-                <li class="nav-item" onclick="window.location.href='{{ url_for('main.home') }}';"><i class="fa fa-home"></i> <span>Dashboard</span></li>
-                <li class="nav-item" onclick="window.location.href='{{ url_for('main.history') }}';"><i class="fa fa-history"></i> <span>History</span></li>
-                <li class="nav-item" onclick="window.location.href='{{ url_for('main.profile') }}';"><i class="fa fa-user"></i> <span>Profile</span></li>
-                <li class="nav-item" onclick="window.location.href='{{ url_for('main.settings') }}';"><i class="fa fa-cog"></i> <span>Settings</span></li>
-                <li class="nav-item active" onclick="window.location.href='{{ url_for('main.help_page') }}';"><i class="fa fa-info-circle"></i> <span>Help</span></li>
-                <li class="nav-item" onclick="window.location.href='{{ url_for('auth.logout') }}';" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
+                <li class="nav-item" onclick="navTo('{{ url_for('main.home') }}')"><i class="fa fa-home"></i> <span>Dashboard</span></li>
+                <li class="nav-item" onclick="navTo('{{ url_for('main.history') }}')"><i class="fa fa-history"></i> <span>History</span></li>
+                <li class="nav-item" onclick="navTo('{{ url_for('main.profile') }}')"><i class="fa fa-user"></i> <span>Profile</span></li>
+                <li class="nav-item" onclick="navTo('{{ url_for('main.settings') }}')"><i class="fa fa-cog"></i> <span>Settings</span></li>
+                <li class="nav-item active" onclick="navTo('{{ url_for('main.help_page') }}')"><i class="fa fa-info-circle"></i> <span>Help</span></li>
+                <li class="nav-item" onclick="navTo('{{ url_for('auth.logout') }}')" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
             </ul>
 
             <div class="nav-controls">
@@ -182,6 +182,7 @@
 
         <!-- Main Content -->
         <div class="main">
+            <div class="content-container">
             
             <div class="topbar">
                 <div class="logo-container" id="pageTopbarLogo">
@@ -234,7 +235,7 @@
                         <li>Exporting data for clinical use.</li>
                     {% endif %}
                 </ul>
-                <button onclick="window.location.href='{{ url_for('main.help_page') }}'" class="pulse-btn" style="margin-top: 20px;">I Understand</button>
+                <button onclick="navTo('{{ url_for('main.help_page') }}')" class="pulse-btn" style="margin-top: 20px;">I Understand</button>
             </div>
 
             <!-- Footer -->
@@ -270,6 +271,7 @@
                 </div>
             </footer>
         </div>
+    </div>
     </div>
 
     <script>

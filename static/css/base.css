@@ -125,17 +125,26 @@ body {
     transform: translateY(-2px);
 }
 
-/* Main Content */
+/* Main Content Area */
 .main {
     flex-grow: 1;
     padding: 40px;
-    max-width: 1200px;
     margin-left: 260px;
     width: calc(100% - 260px);
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    background: var(--bg);
     transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.content-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .topbar {
