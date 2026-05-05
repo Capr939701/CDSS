@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ content.title }} - CDSS Tutorial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/help.css') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <style>
+        .animation-box {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 16px;
+            height: 320px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .animation-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            animation: scanline 4s linear infinite;
+            z-index: 5;
+            opacity: 0.3;
+        }
+
+        @keyframes scanline {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+
+        .sim-cursor {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            z-index: 100;
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 15px white, 0 0 30px var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sim-cursor::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .simulation-content {
+            text-align: center;
+            z-index: 10;
+            transition: all 0.5s;
+        }
+
+        .simulation-content i {
+            display: block;
+            margin-bottom: 20px;
+            color: var(--primary);
+            filter: drop-shadow(0 0 15px rgba(var(--primary-rgb), 0.5));
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 15px rgba(var(--primary-rgb), 0.5)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 25px rgba(var(--primary-rgb), 0.8)); }
+        }
+
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: float 10s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0) translateX(0); }
+            to { transform: translateY(-100px) translateX(20px); }
+        }
+
+        /* Mock UI Styles */
+        .mock-dashboard {
+            width: 80%;
+            height: 180px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 15px;
+            display: grid;
+            grid-template-columns: 60px 1fr 1fr;
+            gap: 10px;
+        }
+        .mock-sidebar { background: var(--primary); opacity: 0.2; border-radius: 8px; }
+        .mock-card { background: rgba(255,255,255,0.1); border-radius: 8px; animation: pulseGlow 2s infinite; }
+        
+        .mock-checker {
+            width: 80%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .mock-checkbox {
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            gap: 10px;
+        }
+        .mock-check { width: 20px; height: 20px; border: 2px solid var(--primary); border-radius: 4px; }
+        .mock-check.active { background: var(--primary); }
+        .mock-btn {
+            background: var(--primary);
+            height: 44px;
+            border-radius: 22px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.4);
+        }
+
+        .mock-history {
+            width: 80%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .mock-list-item {
+            height: 36px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+        }
+        .mock-pdf-icon { color: #ef4444; }
+    </style>
+</head>
+
+<body>
+    <div class="bg-pattern"></div>
+    <div class="neural-network-bg"></div>
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa fa-heartbeat"></i> CDSS</h2>
+            </div>
+            <ul class="nav">
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.home') }}';"><i class="fa fa-home"></i> <span>Dashboard</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.history') }}';"><i class="fa fa-history"></i> <span>History</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.profile') }}';"><i class="fa fa-user"></i> <span>Profile</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.settings') }}';"><i class="fa fa-cog"></i> <span>Settings</span></li>
+                <li class="nav-item active" onclick="window.location.href='{{ url_for('main.help_page') }}';"><i class="fa fa-info-circle"></i> <span>Help</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('auth.logout') }}';" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button id="layoutToggle" class="nav-control-btn"><i class="fa fa-window-maximize"></i> <span>Topbar Mode</span></button>
+                <button id="modeToggle" class="nav-control-btn"><i class="fa fa-sun"></i> <span>Light Mode</span></button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            
+            <div class="topbar">
+                <div class="logo-container" id="pageTopbarLogo">
+                    <img id="logo" src="/static/logo-dark.svg" width="40">
+                    <h2>Tutorial: {{ content.title }}</h2>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 30px;">
+                <p>{{ content.description }}</p>
+                
+                <div class="animation-box" id="animationContainer">
+                    <div id="simCursor" class="sim-cursor"></div>
+                    <div class="simulation-content" style="width: 100%; display: flex; justify-content: center; align-items: center;">
+                        {% if topic == 'getting-started' %}
+                            <div class="mock-dashboard">
+                                <div class="mock-sidebar"></div>
+                                <div class="mock-card"></div>
+                                <div class="mock-card"></div>
+                                <div class="mock-card" style="grid-column: 2/4;"></div>
+                            </div>
+                        {% elif topic == 'using-checker' %}
+                            <div class="mock-checker">
+                                <div class="mock-checkbox"><div class="mock-check active"></div> <div style="width: 60px; height: 10px; background: rgba(255,255,255,0.2);"></div></div>
+                                <div class="mock-checkbox"><div class="mock-check"></div> <div style="width: 80px; height: 10px; background: rgba(255,255,255,0.2);"></div></div>
+                                <div class="mock-btn">PREDICT</div>
+                            </div>
+                        {% elif topic == 'viewing-history' %}
+                            <div class="mock-history">
+                                <div class="mock-list-item"><div style="width: 100px; height: 8px; background: rgba(255,255,255,0.2);"></div> <i class="fa fa-file-pdf mock-pdf-icon"></i></div>
+                                <div class="mock-list-item"><div style="width: 120px; height: 8px; background: rgba(255,255,255,0.2);"></div> <i class="fa fa-file-pdf mock-pdf-icon"></i></div>
+                                <div class="mock-list-item"><div style="width: 90px; height: 8px; background: rgba(255,255,255,0.2);"></div> <i class="fa fa-file-pdf mock-pdf-icon"></i></div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>What did we learn?</h3>
+                <ul style="line-height: 1.8; margin-top: 15px;">
+                    {% if topic == 'getting-started' %}
+                        <li>How to navigate the main dashboard.</li>
+                        <li>Finding your way through the sidebar.</li>
+                    {% elif topic == 'using-checker' %}
+                        <li>Selecting clinical symptoms accurately.</li>
+                        <li>Understanding AI confidence metrics.</li>
+                    {% elif topic == 'viewing-history' %}
+                        <li>Accessing previous diagnostic reports.</li>
+                        <li>Exporting data for clinical use.</li>
+                    {% endif %}
+                </ul>
+                <button onclick="window.location.href='{{ url_for('main.help_page') }}'" class="pulse-btn" style="margin-top: 20px;">I Understand</button>
+            </div>
+
+            <!-- Footer -->
+            <footer class="cdss-footer">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        &copy; 2026 CDSS &mdash; AI-Powered Clinical Decision Support System
+                    </div>
+                    <div class="footer-meta">
+                        <span>CDSS v1.0 (Build 2026)</span>
+                        <span id="footer-timestamp">Last Updated: --</span>
+                    </div>
+                </div>
+                <div class="footer-middle">
+                    "For educational and demonstration purposes only. Not intended for real medical diagnosis."
+                </div>
+                <div class="footer-bottom">
+                    <div class="footer-links">
+                        <a href="{{ url_for('main.help_page') }}">Help</a>
+                        <a href="#">Documentation</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <div class="footer-badges">
+                        <span class="footer-badge">Flask</span>
+                        <span class="footer-badge">Python</span>
+                        <span class="footer-badge">SQLite</span>
+                        <span class="footer-badge">Machine Learning</span>
+                    </div>
+                    <div class="system-status">
+                        <div class="status-dot"></div> System Online
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Professional Simulation Logic
+        const cursor = document.getElementById('simCursor');
+        const container = document.getElementById('animationContainer');
+        const content = document.querySelector('.simulation-content');
+
+        // Create background particles
+        for(let i=0; i<15; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.width = Math.random() * 4 + 2 + 'px';
+            p.style.height = p.style.width;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(p);
+        }
+
+        function move() {
+            const x = Math.random() * 80 + 10;
+            const y = Math.random() * 80 + 10;
+            cursor.style.left = x + '%';
+            cursor.style.top = y + '%';
+
+            // Random "Click" effect
+            if(Math.random() > 0.7) {
+                setTimeout(() => {
+                    cursor.style.transform = 'scale(0.8)';
+                    content.style.transform = 'scale(0.98)';
+                    
+                    // Specific mock interactions
+                    const mockBtn = document.querySelector('.mock-btn');
+                    if (mockBtn) {
+                        mockBtn.style.transform = 'scale(0.95)';
+                        setTimeout(() => mockBtn.style.transform = 'scale(1)', 100);
+                    }
+
+                    setTimeout(() => {
+                        cursor.style.transform = 'scale(1)';
+                        content.style.transform = 'scale(1)';
+                    }, 200);
+                }, 800);
+            }
+
+            setTimeout(move, 1500 + Math.random() * 1000);
+        }
+        
+        // Initial delay for smooth entrance
+        setTimeout(move, 500);
+    </script>
+</body>
+</html>

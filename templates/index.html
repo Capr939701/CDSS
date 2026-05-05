@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Decision Support System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/prescription.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/info_panel.css') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+
+<body>
+    <div class="bg-pattern"></div>
+    <div class="neural-network-bg"></div>
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2><i class="fa fa-heartbeat"></i> CDSS</h2>
+
+            <ul class="nav">
+                <li class="nav-item active" onclick='window.location.href="{{ url_for("main.home") }}";'><i
+                        class="fa fa-home"></i> <span>Dashboard</span></li>
+                <li class="nav-item" onclick='window.location.href="{{ url_for("main.history") }}";'><i
+                        class="fa fa-history"></i> <span>History</span></li>
+                <li class="nav-item" onclick='window.location.href="{{ url_for("main.profile") }}";'><i class="fa fa-user"></i>
+                    <span>Profile</span></li>
+                <li class="nav-item" onclick='window.location.href="{{ url_for("main.settings") }}";'><i class="fa fa-cog"></i>
+                    <span>Settings</span></li>
+                <li class="nav-item" onclick='window.location.href="{{ url_for("main.help_page") }}";'><i
+                        class="fa fa-info-circle"></i> <span>Help</span></li>
+                <li class="nav-item" onclick='window.location.href="{{ url_for("auth.logout") }}";'
+                    style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button id="layoutToggle" class="nav-control-btn"><i class="fa fa-window-maximize"></i> <span>Topbar Mode</span></button>
+                <button id="modeToggle" class="nav-control-btn"><i class="fa fa-sun"></i> <span>Light Mode</span></button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+
+            <!-- Top Bar -->
+            <div class="topbar">
+                <div class="logo-container" id="pageTopbarLogo">
+                    <img id="logo" src="/static/logo-dark.svg" width="40">
+                    <h2>CDSS</h2>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2><i class="fa fa-stethoscope"></i> Symptom Checker</h2>
+
+                <form id="form">
+                    <div class="symptoms">
+                        <label class="symptom">
+                            <input type="checkbox" id="fever">
+                            <span>Fever</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="cough">
+                            <span>Cough</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="fatigue">
+                            <span>Fatigue</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="headache">
+                            <span>Headache</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="nausea">
+                            <span>Nausea</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="chills">
+                            <span>Chills</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="sore_throat">
+                            <span>Sore Throat</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="chest_pain">
+                            <span>Chest Pain</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="vomiting">
+                            <span>Vomiting</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="body_ache">
+                            <span>Body Ache</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="shortness_of_breath">
+                            <span>Shortness of Breath</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="loss_of_appetite">
+                            <span>Loss of Appetite</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="stomach_pain">
+                            <span>Stomach Pain</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="skin_rash">
+                            <span>Skin Rash</span>
+                        </label>
+                        <label class="symptom">
+                            <input type="checkbox" id="joint_pain">
+                            <span>Joint Pain</span>
+                        </label>
+                    </div>
+
+                    <br>
+
+                    <button type="submit" class="pulse-btn">
+                        <i class="fa fa-search"></i> Predict
+                        <span class="ripple"></span>
+                    </button>
+
+                    <button type="button" onclick="resetForm()" class="reset-btn">
+                        <i class="fa fa-rotate-left"></i> Reset
+                        <span class="ripple"></span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loading" style="display:none; text-align:center; padding: 20px;">
+                <i class="fa fa-spinner fa-spin"
+                    style="font-size:40px; color: var(--primary); margin-bottom: 10px;"></i>
+                <p style="color: #555; font-size: 16px;">Analyzing symptoms...</p>
+            </div>
+
+            <!-- Result -->
+            <div class="card result-card" id="resultCard">
+                <!-- Disease Info Panel (Dynamic) -->
+                <div id="diseaseInfoPanel" class="disease-info-panel"></div>
+
+                <div class="prescription-wrapper">
+                    <div class="prescription-card" id="prescriptionPaper">
+                        <!-- AI Watermark -->
+                        <div class="ai-stamp">AI GENERATED</div>
+
+                        <!-- Header -->
+                        <div class="presc-header">
+                            <div class="hospital-branding">
+                                <div class="hospital-info">
+                                    <h2 style="display: flex; align-items: center; gap: 10px;">
+                                        <i class="fa-solid fa-square-plus"
+                                            style="font-size: 1.8rem; color: var(--presc-primary);"></i>
+                                        CITY GENERAL CLINIC
+                                    </h2>
+                                    <p style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem;">
+                                        <i class="fa-solid fa-location-dot" style="font-size: 0.75rem;"></i>
+                                        123 Healthcare Ave, Medical District, NY 10001
+                                    </p>
+                                    <p style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem;">
+                                        <i class="fa-solid fa-phone" style="font-size: 0.75rem;"></i>
+                                        +1 (555) 000-8899 | License: #ML-2026-X99203
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="presc-meta">
+                                <span class="presc-id-badge">REF: <span id="prescId">--</span></span>
+                                <div class="presc-date-time" id="currentDate">Date: --/--/----</div>
+                            </div>
+                        </div>
+
+                        <!-- Patient Info -->
+                        <div class="patient-data-grid">
+                            <div class="data-item">
+                                <label>Patient Name</label>
+                                <span id="patientName">Anonymous</span>
+                            </div>
+                            <div class="data-item">
+                                <label>Age / Gender</label>
+                                <span id="patientAgeGender">32Y / Male</span>
+                            </div>
+                            <div class="data-item">
+                                <label>Patient ID</label>
+                                <span id="patientId">P-992038</span>
+                            </div>
+                            <div class="data-item">
+                                <label>Consultation</label>
+                                <span id="consultationType">Initial Diagnosis</span>
+                            </div>
+                        </div>
+
+                        <!-- Diagnosis Section -->
+                        <div class="diagnosis-section">
+                            <h4 class="section-title"><i class="fa fa-stethoscope"></i> Clinical Diagnosis</h4>
+                            <div class="diagnosis-summary">
+                                <div class="main-diagnosis">
+                                    <div class="disease-name" id="displayDisease">--</div>
+                                    <div class="severity-badge severity-moderate" id="severityBadge">
+                                        <i class="fa fa-circle-info"></i> <span id="severityLevel">Moderate
+                                            Severity</span>
+                                    </div>
+                                </div>
+                                <div class="confidence-metric">
+                                    <div class="confidence-header">
+                                        <span>AI Confidence</span>
+                                        <span id="confidence">0%</span>
+                                    </div>
+                                    <div class="conf-bar">
+                                        <div class="conf-fill" id="progressFill" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Medication Table -->
+                        <h4 class="section-title" style="padding-left: 2rem;"><i class="fa fa-pills"></i> Prescribed
+                            Medication</h4>
+                        <div class="medication-table-wrapper">
+                            <table class="med-table">
+                                <thead>
+                                    <tr>
+                                        <th>MEDICINE</th>
+                                        <th>DOSAGE</th>
+                                        <th>FREQUENCY</th>
+                                        <th>DURATION</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="med-name" id="displayMedicine">--</span></td>
+                                        <td id="displayDosage">--</td>
+                                        <td><span class="frequency-tag">Twice Daily</span></td>
+                                        <td>7 Days</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Advice & Precautions -->
+                        <div class="advice-grid">
+                            <div class="advice-card">
+                                <h4><i class="fa fa-hand-holding-heart" style="color: var(--presc-success);"></i>
+                                    Clinical Advice</h4>
+                                <ul class="advice-list">
+                                    <li id="displayAdvice">--</li>
+                                    <li>Monitor temperature every 4 hours.</li>
+                                </ul>
+                            </div>
+                            <div class="advice-card">
+                                <h4><i class="fa fa-shield-virus" style="color: var(--presc-warning);"></i> Recovery
+                                    Instructions</h4>
+                                <ul class="advice-list">
+                                    <li id="displayInstructions">--</li>
+                                    <li>Return for follow-up if symptoms persist for >3 days.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="presc-footer">
+                            <div class="verification-area">
+                                <div class="qr-placeholder">
+                                    <i class="fa fa-qrcode fa-2x"></i>
+                                </div>
+                                <div class="verification-text">
+                                    <p><b>Digitally Verified Prescription</b></p>
+                                    <p>Auth ID: CDSS-AUTH-88219</p>
+                                    <p>Generated by AI-Powered Support System</p>
+                                </div>
+                            </div>
+                            <div class="signature-block">
+                                <div class="sig-line"></div>
+                                <div class="sig-title">Dr. Marcus Thorne (Lead Physician)</div>
+                                <p style="font-size: 0.7rem; color: var(--presc-secondary);">Registered Medical Officer
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button onclick="downloadPDF()" class="download-btn" id="downloadPdfBtn">
+                        <i class="fa fa-file-pdf"></i> Download Official Prescription
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="cdss-footer">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        &copy; 2026 CDSS &mdash; AI-Powered Clinical Decision Support System
+                    </div>
+                    <div class="footer-meta">
+                        <span>CDSS v1.0 (Build 2026)</span>
+                        <span id="footer-timestamp">Last Updated: --</span>
+                    </div>
+                </div>
+
+                <div class="footer-middle">
+                    "For educational and demonstration purposes only. Not intended for real medical diagnosis."
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="footer-links">
+                        <a href="#">Help</a>
+                        <a href="#">Documentation</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <div class="footer-badges">
+                        <span class="footer-badge">Flask</span>
+                        <span class="footer-badge">Python</span>
+                        <span class="footer-badge">SQLite</span>
+                        <span class="footer-badge">Machine Learning</span>
+                    </div>
+                    <div class="system-status">
+                        <div class="status-dot"></div> System Online
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/cdss_api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/disease_data.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

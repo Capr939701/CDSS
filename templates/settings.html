@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Settings - CDSS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+    <div class="neural-network-bg"></div>
+
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa fa-heartbeat"></i> CDSS <span>PRO</span></h2>
+            </div>
+            <ul class="nav">
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.home') }}';"><i class="fa fa-home"></i> <span>Dashboard</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.history') }}';"><i class="fa fa-history"></i> <span>History</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.profile') }}';"><i class="fa fa-user"></i> <span>Profile</span></li>
+                <li class="nav-item active" onclick="window.location.href='{{ url_for('main.settings') }}';"><i class="fa fa-cog"></i> <span>Settings</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.help_page') }}';"><i class="fa fa-info-circle"></i> <span>Help</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('auth.logout') }}';" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button id="layoutToggle" class="nav-control-btn"><i class="fa fa-window-maximize"></i> <span>Topbar Mode</span></button>
+                <button id="modeToggle" class="nav-control-btn"><i class="fa fa-sun"></i> <span>Light Mode</span></button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            <div class="topbar">
+                <div class="logo-container" id="pageTopbarLogo">
+                    <img id="logo" src="/static/logo-light.svg" width="40">
+                    <h2 style="font-weight: 700; letter-spacing: -0.5px;">Advanced Control Center</h2>
+                </div>
+            </div>
+
+            <div class="settings-content fade-in">
+                
+                <div class="profile-grid">
+                    <!-- Column 1 -->
+                    <div class="left-col">
+                        <!-- AI Model Settings (Hero Section) -->
+                        <div class="card matte-blue-card glowing-border active" style="margin-bottom: 24px;">
+                            <h3 style="color: white;"><i class="fa fa-brain"></i> AI Model Core</h3>
+                            <p style="font-size: 0.85rem; color: rgba(255,255,255,0.8); margin-bottom: 20px;">Select the neural architecture for clinical diagnostic support.</p>
+                            
+                            <div class="model-grid">
+                                <div class="model-option active" data-model="rf">
+                                    <i class="fa fa-tree"></i>
+                                    <span>Random Forest</span>
+                                </div>
+                                <div class="model-option" data-model="svm">
+                                    <i class="fa fa-microchip"></i>
+                                    <span>SVM</span>
+                                </div>
+                                <div class="model-option" data-model="xgb">
+                                    <i class="fa fa-bolt"></i>
+                                    <span>XGBoost</span>
+                                </div>
+                            </div>
+
+                            <div class="info-row">
+                                <span class="info-label">Current Version</span>
+                                <span class="info-value"><span class="badge" style="background: rgba(59,130,246,0.2); color: var(--primary);">v2.4.0-STABLE</span></span>
+                            </div>
+
+                            <div class="settings-section" style="margin-top: 24px;">
+                                <div class="info-label" style="display: flex; justify-content: space-between;">
+                                    Prediction Sensitivity <span>Aggressive</span>
+                                </div>
+                                <input type="range" class="range-slider" min="0" max="100" value="75">
+                            </div>
+
+                            <div class="toggle-row">
+                                <div class="info-label">Real-time API Integration</div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="analytics-row" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 24px;">
+                                <div class="metric-item" style="background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1);">
+                                    <span class="metric-value" style="display: block; font-size: 1.1rem; font-weight: 700;">98.4%</span>
+                                    <span class="metric-label" style="font-size: 0.65rem; text-transform: uppercase; opacity: 0.8;">Accuracy</span>
+                                </div>
+                                <div class="metric-item" style="background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1);">
+                                    <span class="metric-value" style="display: block; font-size: 1.1rem; font-weight: 700;">97.2%</span>
+                                    <span class="metric-label" style="font-size: 0.65rem; text-transform: uppercase; opacity: 0.8;">Precision</span>
+                                </div>
+                                <div class="metric-item" style="background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1);">
+                                    <span class="metric-value" style="display: block; font-size: 1.1rem; font-weight: 700;">96.8%</span>
+                                    <span class="metric-label" style="font-size: 0.65rem; text-transform: uppercase; opacity: 0.8;">Recall</span>
+                                </div>
+                                <div class="metric-item" style="background: rgba(255,255,255,0.1); padding: 12px; border-radius: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1);">
+                                    <span class="metric-value" style="display: block; font-size: 1.1rem; font-weight: 700;">0.97</span>
+                                    <span class="metric-label" style="font-size: 0.65rem; text-transform: uppercase; opacity: 0.8;">F1 Score</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Prediction Settings -->
+                        <div class="card">
+                            <h3><i class="fa fa-chart-pie" style="color: var(--primary);"></i> Prediction Engine</h3>
+                            <div class="settings-section">
+                                <div class="info-label" style="display: flex; justify-content: space-between;">
+                                    Confidence Threshold <span id="thresholdVal">85%</span>
+                                </div>
+                                <input type="range" id="thresholdSlider" class="range-slider" min="50" max="99" value="85">
+                            </div>
+                            <div class="toggle-row">
+                                <div class="info-label">Auto-save diagnostic history</div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-row">
+                                <div class="info-label">Auto-generate PDF reports</div>
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-row">
+                                <span class="info-label">Detailed diagnosis explanation</span>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Column 2 -->
+                    <div class="right-col">
+                        <!-- General Settings -->
+                        <div class="card" style="margin-bottom: 24px;">
+                            <h3><i class="fa fa-sliders" style="color: var(--primary);"></i> General System</h3>
+                            <div class="toggle-row">
+                                <div class="info-label">Interface Language</div>
+                                <div class="custom-select-wrapper">
+                                    <select class="styled-select">
+                                        <option>English (US)</option>
+                                        <option>Spanish</option>
+                                        <option>German</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="toggle-row">
+                                <div class="info-label">System Notifications</div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-row" style="display: flex; flex-direction: column; gap: 15px; padding: 16px 0;">
+                                <span class="info-label">Dashboard Font Size</span>
+                                <input type="range" class="range-slider" min="12" max="24" value="16" style="margin: 0;">
+                            </div>
+
+                        </div>
+
+                        <!-- Privacy & Security -->
+                        <div class="card" style="margin-bottom: 24px;">
+                            <h3><i class="fa fa-shield-halved" style="color: var(--primary);"></i> Security Protocols</h3>
+                            <div class="toggle-row">
+                                <div class="info-label">End-to-End Data Encryption</div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-row">
+                                <div class="info-label">Auto-logout Session</div>
+                                <div class="custom-select-wrapper">
+                                    <select class="styled-select">
+                                        <option>15 Minutes</option>
+                                        <option>30 Minutes</option>
+                                        <option>1 Hour</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="security-actions" style="margin-top: 24px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
+                                <div class="action-row" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; margin-bottom: 20px;">
+                                    <span class="info-label" style="display: flex; align-items: center; gap: 10px;"><i class="fa fa-download"></i> Download Personal Data</span>
+                                    <i class="fa fa-chevron-right" style="font-size: 0.8rem; opacity: 0.5;"></i>
+                                </div>
+                                <div class="action-row" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer; color: #ef4444;" onclick="window.location.href='{{ url_for('main.history') }}';">
+                                    <span class="info-label" style="display: flex; align-items: center; gap: 10px; color: #ef4444;"><i class="fa fa-trash-can"></i> Clear All History</span>
+                                    <i class="fa fa-chevron-right" style="font-size: 0.8rem; opacity: 0.5;"></i>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Appearance -->
+                        <div class="card">
+                            <h3><i class="fa fa-palette" style="color: var(--primary);"></i> Visual Customization</h3>
+                            <div class="toggle-row">
+                                <div class="info-label">Accent Color</div>
+                                <div class="accent-selector">
+                                    <div class="accent-color" data-color="#3b82f6" data-hover="#2563eb" style="background: #3b82f6;"></div>
+                                    <div class="accent-color" data-color="#8b5cf6" data-hover="#7c3aed" style="background: #8b5cf6;"></div>
+                                    <div class="accent-color" data-color="#ec4899" data-hover="#db2777" style="background: #ec4899;"></div>
+                                    <div class="accent-color" data-color="#10b981" data-hover="#059669" style="background: #10b981;"></div>
+                                </div>
+                            </div>
+                            <div class="toggle-row">
+                                <div class="info-label">Collapse Sidebar by Default</div>
+                                <label class="switch">
+                                    <input type="checkbox" id="sidebarToggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="toggle-row">
+                                <div class="info-label">Enable Card Animations</div>
+                                <label class="switch">
+                                    <input type="checkbox" id="animationsToggle" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-row" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,0.05);">
+                                <span class="info-label">Compact Dashboard Mode</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="compactToggle">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+
+                            <div class="card-actions" style="display: flex; gap: 12px; margin-top: 32px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 24px;">
+                                <button class="apply-btn" id="visualApplyBtn" style="flex: 1.5;">Apply Changes</button>
+                                <button class="reset-card-btn" id="visualResetBtn" style="flex: 1;">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+            <footer class="cdss-footer">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        &copy; 2026 CDSS &mdash; AI-Powered Clinical Decision Support System
+                    </div>
+                    <div class="footer-meta">
+                        <span>CDSS v1.0 (Build 2026)</span>
+                        <span id="footer-timestamp">Last Updated: --</span>
+                    </div>
+                </div>
+                
+                <div class="footer-middle">
+                    "For educational and demonstration purposes only. Not intended for real medical diagnosis."
+                </div>
+                
+                <div class="footer-bottom">
+                    <div class="footer-links">
+                        <a href="{{ url_for('main.help_page') }}">Help</a>
+                        <a href="#">Documentation</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <div class="footer-badges">
+                        <span class="footer-badge">Flask</span>
+                        <span class="footer-badge">Python</span>
+                        <span class="footer-badge">SQLite</span>
+                        <span class="footer-badge">Machine Learning</span>
+                    </div>
+                    <div class="system-status">
+                        <div class="status-dot"></div> System Online
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Interactive Elements
+        document.getElementById('thresholdSlider').oninput = function() {
+            document.getElementById('thresholdVal').innerText = this.value + '%';
+        }
+
+        // Model Selection UI
+        document.querySelectorAll('.model-option').forEach(opt => {
+            opt.onclick = () => {
+                document.querySelectorAll('.model-option').forEach(o => o.classList.remove('active'));
+                opt.classList.add('active');
+            };
+        });
+
+        // Accent selection
+        let selectedColor = localStorage.getItem("accentColor") || "#3b82f6";
+        let selectedHover = localStorage.getItem("accentHover") || "#2563eb";
+        
+        document.querySelectorAll('.accent-color').forEach(color => {
+            if (color.getAttribute('data-color') === selectedColor) {
+                color.classList.add('active');
+            }
+            color.onclick = () => {
+                document.querySelectorAll('.accent-color').forEach(c => c.classList.remove('active'));
+                color.classList.add('active');
+                selectedColor = color.getAttribute('data-color');
+                selectedHover = color.getAttribute('data-hover');
+            };
+        });
+
+        // Initialize Visual Toggles
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const animationsToggle = document.getElementById('animationsToggle');
+        const compactToggle = document.getElementById('compactToggle');
+        
+        sidebarToggle.checked = localStorage.getItem("sidebarCollapsed") === "true";
+        animationsToggle.checked = localStorage.getItem("animationsEnabled") !== "false"; // default true
+        compactToggle.checked = localStorage.getItem("compactMode") === "true";
+
+        // Apply Visual Changes
+        document.getElementById('visualApplyBtn').addEventListener('click', () => {
+            const hexToRgb = (hex) => {
+                const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                return result ? `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` : null;
+            };
+
+            // Accent Color
+            localStorage.setItem("accentColor", selectedColor);
+            localStorage.setItem("accentHover", selectedHover);
+            document.documentElement.style.setProperty('--primary', selectedColor);
+            document.documentElement.style.setProperty('--primary-hover', selectedHover);
+            document.documentElement.style.setProperty('--accent', selectedColor);
+            const rgb = hexToRgb(selectedColor);
+            if (rgb) {
+                document.documentElement.style.setProperty('--primary-rgb', rgb);
+            }
+            
+            // Sidebar
+            localStorage.setItem("sidebarCollapsed", sidebarToggle.checked);
+            document.body.classList.toggle('sidebar-collapsed', sidebarToggle.checked);
+            
+            // Animations
+            localStorage.setItem("animationsEnabled", animationsToggle.checked);
+            document.body.classList.toggle('disable-animations', !animationsToggle.checked);
+            
+            // Compact Mode
+            localStorage.setItem("compactMode", compactToggle.checked);
+            document.body.classList.toggle('compact-mode', compactToggle.checked);
+            
+            // Feedback
+            const btn = document.getElementById('visualApplyBtn');
+            btn.innerText = "Applied!";
+            btn.style.background = "#10b981";
+            setTimeout(() => {
+                btn.innerText = "Apply Changes";
+                btn.style.background = "var(--primary)";
+            }, 2000);
+        });
+
+        // Reset Visual Changes
+        document.getElementById('visualResetBtn').addEventListener('click', () => {
+            localStorage.removeItem("accentColor");
+            localStorage.removeItem("accentHover");
+            localStorage.removeItem("sidebarCollapsed");
+            localStorage.removeItem("animationsEnabled");
+            localStorage.removeItem("compactMode");
+            location.reload();
+        });
+    </script>
+</body>
+</html>

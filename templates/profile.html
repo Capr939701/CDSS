@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - CDSS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</head>
+
+<body>
+    <div class="bg-pattern"></div>
+    <div class="neural-network-bg"></div>
+    <div class="dashboard">
+
+        <div class="sidebar">
+            <h2><i class="fa fa-heartbeat"></i> CDSS</h2>
+
+            <ul class="nav">
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.home') }}';"><i class="fa fa-home"></i> <span>Dashboard</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.history') }}';"><i class="fa fa-history"></i> <span>History</span></li>
+                <li class="nav-item active" onclick="window.location.href='{{ url_for('main.profile') }}';"><i class="fa fa-user"></i> <span>Profile</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.settings') }}';"><i class="fa fa-cog"></i> <span>Settings</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.help_page') }}';"><i class="fa fa-info-circle"></i> <span>Help</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('auth.logout') }}';" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button id="layoutToggle" class="nav-control-btn"><i class="fa fa-window-maximize"></i> <span>Topbar Mode</span></button>
+                <button id="modeToggle" class="nav-control-btn"><i class="fa fa-sun"></i> <span>Light Mode</span></button>
+            </div>
+        </div>
+
+        <div class="main">
+
+            <div class="topbar">
+                <div class="logo-container" id="pageTopbarLogo">
+                    <img id="logo" src="/static/logo-dark.svg" width="40">
+                    <h2>Profile</h2>
+                </div>
+            </div>
+
+            <div class="profile-container" style="padding: 0 24px 48px;">
+                <div class="profile-grid">
+
+                    <div>
+                        <div class="user-card">
+                            <div class="avatar-container">
+                                <div class="avatar-glow"></div>
+                                <div class="avatar"><i class="fa fa-user-doctor"></i></div>
+                            </div>
+                            <h2 id="profileName" style="margin-bottom: 8px;">{{ user.username }}</h2>
+                            <p id="profileRole" style="color: #64748b; margin: 0 0 8px;">Medical Professional</p>
+                            <p id="profileHospital" style="color: #64748b; font-size: 0.9rem; margin: 0 0 8px;">—</p>
+                            <p id="profileEmail" style="color: #64748b; font-size: 0.9rem; margin: 0;">—</p>
+                        </div>
+
+                        <div class="prof-info" style="margin-top: 24px;">
+                            <h3><i class="fa fa-id-card"></i> Account</h3>
+                            <div class="info-row">
+                                <span class="info-label">Username</span>
+                                <span class="info-value">{{ user.username }}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Member since</span>
+                                <span class="info-value">{{ user.created_at or '—' }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <i class="fa fa-chart-line"></i>
+                                <h3 id="statTotal">—</h3>
+                                <p>Total predictions</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fa fa-virus"></i>
+                                <h3 id="statMost">—</h3>
+                                <p>Most common condition</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fa fa-bullseye"></i>
+                                <h3 id="statAccuracy">—</h3>
+                                <p>Model accuracy (demo)</p>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fa fa-fire"></i>
+                                <h3 id="statStreak">—</h3>
+                                <p>Activity streak</p>
+                            </div>
+                        </div>
+
+                        <div class="prof-info">
+                            <h3><i class="fa fa-user-md"></i> Professional details</h3>
+                            <div class="info-row">
+                                <span class="info-label">Department</span>
+                                <span class="info-value" id="infoDept">—</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Specialization</span>
+                                <span class="info-value" id="infoSpec">—</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Experience</span>
+                                <span class="info-value" id="infoExp">—</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">License ID</span>
+                                <span class="info-value" id="infoLicense">—</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Last login</span>
+                                <span class="info-value" id="infoLastLogin">—</span>
+                            </div>
+                        </div>
+
+                        <div class="prof-info">
+                            <h3><i class="fa fa-trophy"></i> Badges</h3>
+                            <div id="badgesContainer" class="badges-container"></div>
+                        </div>
+
+                        <div class="prof-info">
+                            <h3><i class="fa fa-clock-rotate-left"></i> Recent activity</h3>
+                            <div id="activityTimeline" class="timeline"></div>
+                        </div>
+
+                        <div style="display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap;">
+                            <button type="button" class="pulse-btn" disabled title="Demo only"><i class="fa fa-edit"></i> Edit profile</button>
+                            <button type="button" class="reset-btn" style="background: var(--error);" onclick="window.location.href='{{ url_for('auth.logout') }}'"><i class="fa fa-sign-out-alt"></i> Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="cdss-footer">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        &copy; 2026 CDSS &mdash; AI-Powered Clinical Decision Support System
+                    </div>
+                    <div class="footer-meta">
+                        <span>CDSS v1.0 (Build 2026)</span>
+                        <span id="footer-timestamp">Last Updated: --</span>
+                    </div>
+                </div>
+                <div class="footer-middle">
+                    "For educational and demonstration purposes only. Not intended for real medical diagnosis."
+                </div>
+                
+                <div class="footer-bottom">
+                    <div class="footer-links">
+                        <a href="{{ url_for('main.help_page') }}">Help</a>
+                        <a href="#">Documentation</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <div class="footer-badges">
+                        <span class="footer-badge">Flask</span>
+                        <span class="footer-badge">Python</span>
+                        <span class="footer-badge">SQLite</span>
+                        <span class="footer-badge">Machine Learning</span>
+                    </div>
+                    <div class="system-status">
+                        <div class="status-dot"></div> System Online
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/cdss_api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+</body>
+</html>

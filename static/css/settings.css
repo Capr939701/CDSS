@@ -1,0 +1,361 @@
+/* Settings Page */
+.settings-section {
+    margin-bottom: 32px;
+}
+
+.toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Custom Toggle Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #cbd5e1;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary);
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+}
+
+/* Toggle visibility in matte card */
+.matte-blue-card .switch input:checked + .slider {
+    background-color: #10b981 !important; /* Highly visible green */
+}
+
+.matte-blue-card .switch .slider {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.matte-blue-card .switch .slider:before {
+    background-color: white !important;
+}
+
+/* Dynamic AI Core Card */
+.matte-blue-card {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%) !important;
+    color: white !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.matte-blue-card p, .matte-blue-card .info-label, .matte-blue-card h3, .matte-blue-card span {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.matte-blue-card .model-option {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.matte-blue-card .model-option.active {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border: 2px solid white !important;
+}
+
+.matte-blue-card .range-slider {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.matte-blue-card .range-slider::-webkit-slider-thumb {
+    background: white;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.apply-btn {
+    flex: 1;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.apply-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(var(--primary-rgb), 0.4);
+}
+
+.reset-card-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.reset-card-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+
+.glowing-border.active::after {
+    opacity: 1;
+}
+
+/* Advanced Sliders */
+.range-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #334155;
+    border-radius: 5px;
+    outline: none;
+    margin: 20px 0;
+}
+
+.range-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--primary);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.5);
+    transition: all 0.2s;
+}
+
+.range-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.8);
+}
+
+/* Model Selection Cards */
+.model-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.model-option {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.3s;
+}
+
+.model-option:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-5px);
+}
+
+.model-option.active {
+    background: rgba(var(--primary-rgb), 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.2);
+}
+
+.model-option i {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    display: block;
+    color: var(--primary);
+}
+
+/* Analytics Panel */
+.analytics-panel {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.metric {
+    background: rgba(0,0,0,0.2);
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: #60a5fa;
+    font-size: 1.1rem;
+}
+
+.metric-label {
+    font-size: 0.7rem;
+    color: #cbd5e1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Accent Selectors */
+.accent-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* no margin-top so it sits flush with the .toggle-row baseline */
+}
+
+.accent-color {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+}
+
+.accent-color:hover {
+    transform: scale(1.25);
+    box-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+/* Selected swatch — noticeably larger with a crisp ring */
+.accent-color.active {
+    width: 26px;
+    height: 26px;
+    outline: 2px solid white;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.15), 0 0 12px rgba(255,255,255,0.45);
+    transform: scale(1);
+}
+
+/* Custom Styled Select Dropdowns */
+.custom-select-wrapper {
+    position: relative;
+    display: inline-block;
+    width: auto;
+    min-width: 160px;
+}
+
+.styled-select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    padding: 10px 40px 10px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+}
+
+.dark-mode .styled-select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.styled-select:hover {
+    border-color: var(--primary);
+    background: rgba(var(--primary-rgb), 0.05);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.dark-mode .styled-select:hover {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.styled-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.2);
+}
+
+.custom-select-wrapper::after {
+    content: '\f078'; /* FontAwesome Chevron Down */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 0.7rem;
+    color: var(--primary);
+    transition: all 0.3s;
+    opacity: 0.8;
+}
+
+.custom-select-wrapper:hover::after {
+    transform: translateY(-50%) scale(1.1);
+    opacity: 1;
+}
+
+/* Styling the options (browser support varies, but helps consistency) */
+.styled-select option {
+    background-color: var(--card);
+    color: var(--text);
+    padding: 12px;
+    font-weight: 500;
+}
+
+.dark-mode .styled-select option {
+    background-color: #1e293b;
+    color: white;
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription History - CDSS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <div class="bg-pattern"></div>
+    <div class="neural-network-bg"></div>
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h2><i class="fa fa-heartbeat"></i> CDSS</h2>
+
+            <ul class="nav">
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.home') }}';"><i class="fa fa-home"></i> <span>Dashboard</span></li>
+                <li class="nav-item active" onclick="window.location.href='{{ url_for('main.history') }}';"><i class="fa fa-history"></i> <span>History</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.profile') }}';"><i class="fa fa-user"></i> <span>Profile</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.settings') }}';"><i class="fa fa-cog"></i> <span>Settings</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.help_page') }}';"><i class="fa fa-info-circle"></i> <span>Help</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('auth.logout') }}';" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button id="layoutToggle" class="nav-control-btn"><i class="fa fa-window-maximize"></i> <span>Topbar Mode</span></button>
+                <button id="modeToggle" class="nav-control-btn"><i class="fa fa-sun"></i> <span>Light Mode</span></button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            
+            <div class="topbar">
+                <div class="logo-container" id="pageTopbarLogo">
+                    <img id="logo" src="/static/logo-dark.svg" width="40">
+                    <h2>History</h2>
+                </div>
+            </div>
+
+            <div class="history-header">
+                <h2><i class="fa fa-folder-open"></i> Saved Prescriptions</h2>
+                <button onclick="clearAllHistory()" class="clear-btn" id="clearBtn" style="display: none;">
+                    <i class="fa fa-trash-can"></i> Clear All History
+                </button>
+            </div>
+
+            <div id="historyList" class="history-grid history-list">
+                <div class="loading-state">
+                    <i class="fa fa-spinner fa-spin"></i>
+                    <p>Loading your medical history...</p>
+                </div>
+            <!-- Footer -->
+            <footer class="cdss-footer">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        &copy; 2026 CDSS &mdash; AI-Powered Clinical Decision Support System
+                    </div>
+                    <div class="footer-meta">
+                        <span>CDSS v1.0 (Build 2026)</span>
+                        <span id="footer-timestamp">Last Updated: --</span>
+                    </div>
+                </div>
+                <div class="footer-middle">
+                    "For educational and demonstration purposes only. Not intended for real medical diagnosis."
+                </div>
+                <div class="footer-bottom">
+                    <div class="footer-links">
+                        <a href="{{ url_for('main.help_page') }}">Help</a>
+                        <a href="#">Documentation</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <div class="footer-badges">
+                        <span class="footer-badge">Flask</span>
+                        <span class="footer-badge">Python</span>
+                        <span class="footer-badge">SQLite</span>
+                        <span class="footer-badge">Machine Learning</span>
+                    </div>
+                    <div class="system-status">
+                        <div class="status-dot"></div> System Online
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- View prescription modal (used by history.js) -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content prescription-paper">
+            <span class="close-modal" onclick="closeModal()" title="Close">&times;</span>
+            <h2 id="modalDiseaseHeader" style="margin-top: 0; color: var(--primary);"></h2>
+            <p id="modalDate" style="color: #64748b; font-size: 0.9rem;"></p>
+            <hr style="border: none; border-top: 1px solid rgba(0,0,0,0.08); margin: 20px 0;">
+            <h4 style="margin-bottom: 8px;">Diagnosis</h4>
+            <p id="modalDisease" style="font-weight: 600; font-size: 1.1rem;"></p>
+            <h4 style="margin: 16px 0 8px;">Medication</h4>
+            <p><strong>Medicine:</strong> <span id="modalMedicine"></span></p>
+            <p><strong>Dosage:</strong> <span id="modalDosage"></span></p>
+            <h4 style="margin: 16px 0 8px;">Clinical advice</h4>
+            <p id="modalAdvice" style="line-height: 1.5;"></p>
+            <h4 style="margin: 16px 0 8px;">Instructions</h4>
+            <p id="modalInstructions" style="line-height: 1.5;"></p>
+            <div style="margin-top: 24px;">
+                <button type="button" id="modalDownloadBtn" class="pulse-btn" style="width: 100%;">
+                    <i class="fa fa-file-pdf"></i> Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3 id="confirmTitle">Are you sure?</h3>
+            <p id="confirmMessage">This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button type="button" id="confirmNo" class="modal-btn secondary-btn" onclick="closeConfirmModal()">Cancel</button>
+                <button type="button" id="confirmYes" class="modal-btn danger-btn" onclick="executeConfirm()">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/cdss_api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/history.js') }}"></script>
+</body>
+</html>

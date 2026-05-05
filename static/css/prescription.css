@@ -1,0 +1,347 @@
+:root {
+    --presc-bg: #ffffff;
+    --presc-text: #1e293b;
+    --presc-border: #e2e8f0;
+    --presc-primary: var(--primary);
+    --presc-secondary: #64748b;
+    --presc-success: #10b981;
+    --presc-warning: #f59e0b;
+    --presc-danger: #ef4444;
+    --presc-shadow: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] .prescription-wrapper {
+    --presc-bg: #1e293b;
+    --presc-text: #f8fafc;
+    --presc-border: #334155;
+    --presc-shadow: rgba(0, 0, 0, 0.2);
+}
+
+.prescription-wrapper {
+    margin-top: 2rem;
+    perspective: 1000px;
+}
+
+.prescription-card {
+    background: var(--presc-bg);
+    color: var(--presc-text);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px var(--presc-shadow);
+    overflow: hidden;
+    max-width: 900px;
+    margin: 0 auto;
+    border: 1px solid var(--presc-border);
+    animation: slideInPresc 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideInPresc {
+    from { opacity: 0; transform: translateY(30px) rotateX(-5deg); }
+    to { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+/* Header Section */
+.presc-header {
+    padding: 2rem;
+    border-bottom: 2px solid var(--presc-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to right, rgba(var(--primary-rgb), 0.03), transparent);
+}
+
+.hospital-branding {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.hospital-branding i {
+    font-size: 2.5rem;
+    color: var(--presc-primary);
+}
+
+.hospital-info h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.hospital-info p {
+    font-size: 0.85rem;
+    color: var(--presc-secondary);
+    margin: 2px 0;
+}
+
+.presc-meta {
+    text-align: right;
+}
+
+.presc-id-badge {
+    background: var(--presc-primary);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.presc-date-time {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--presc-secondary);
+}
+
+/* Patient Info Section */
+.patient-data-grid {
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    background: rgba(0, 0, 0, 0.01);
+    border-bottom: 1px solid var(--presc-border);
+}
+
+.data-item label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--presc-secondary);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.data-item span {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* Diagnosis Section */
+.diagnosis-section {
+    padding: 2rem;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--presc-primary);
+}
+
+.diagnosis-summary {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.main-diagnosis {
+    flex: 1;
+}
+
+.disease-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.severity-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.severity-moderate { background: rgba(245, 158, 11, 0.1); color: var(--presc-warning); }
+.severity-high { background: rgba(239, 68, 68, 0.1); color: var(--presc-danger); }
+
+.confidence-metric {
+    width: 200px;
+}
+
+.confidence-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+}
+
+.conf-bar {
+    height: 8px;
+    background: var(--presc-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.conf-fill {
+    height: 100%;
+    background: var(--presc-primary);
+    transition: width 1s ease-out;
+}
+
+/* Medication Table */
+.medication-table-wrapper {
+    margin: 1.5rem 2rem;
+    border: 1px solid var(--presc-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.med-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.med-table th {
+    background: rgba(0, 0, 0, 0.02);
+    padding: 1rem;
+    text-align: left;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--presc-secondary);
+    border-bottom: 1px solid var(--presc-border);
+}
+
+.med-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--presc-border);
+    font-size: 0.95rem;
+}
+
+.med-table tr:last-child td {
+    border-bottom: none;
+}
+
+.med-name {
+    font-weight: 700;
+    color: var(--presc-primary);
+}
+
+.frequency-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(var(--primary-rgb), 0.1);
+    color: var(--presc-primary);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Advice Grid */
+.advice-grid {
+    padding: 0 2rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.advice-card {
+    background: rgba(0, 0, 0, 0.02);
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.advice-card h4 {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.advice-list {
+    list-style: none;
+    padding: 0;
+}
+
+.advice-list li {
+    padding: 4px 0;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.advice-list li::before {
+    content: "•";
+    color: var(--presc-primary);
+    font-weight: bold;
+}
+
+/* Footer & Verification */
+.presc-footer {
+    padding: 2rem;
+    border-top: 2px dashed var(--presc-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.verification-area {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.qr-placeholder {
+    width: 80px;
+    height: 80px;
+    background: #f1f5f9;
+    border: 1px solid var(--presc-border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+}
+
+.verification-text p {
+    font-size: 0.75rem;
+    color: var(--presc-secondary);
+    margin: 2px 0;
+}
+
+.signature-block {
+    text-align: center;
+}
+
+.sig-line {
+    width: 200px;
+    border-top: 1px solid var(--presc-text);
+    margin-bottom: 8px;
+}
+
+.sig-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.ai-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(var(--primary-rgb), 0.03);
+    pointer-events: none;
+    text-transform: uppercase;
+}
+
+/* Print Styling */
+@media print {
+    body * { visibility: hidden; }
+    .prescription-card, .prescription-card * { visibility: visible; }
+    .prescription-card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+        border: none;
+    }
+}

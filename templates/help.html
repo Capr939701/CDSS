@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - CDSS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/help.css') }}">
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</head>
+
+<body>
+    <div class="bg-pattern"></div>
+    <div class="neural-network-bg"></div>
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa fa-heartbeat"></i> CDSS <span>PRO</span></h2>
+            </div>
+
+            <ul class="nav">
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.home') }}';"><i class="fa fa-home"></i> <span>Dashboard</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.history') }}';"><i class="fa fa-history"></i> <span>History</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.profile') }}';"><i class="fa fa-user"></i> <span>Profile</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('main.settings') }}';"><i class="fa fa-cog"></i> <span>Settings</span></li>
+                <li class="nav-item active" onclick="window.location.href='{{ url_for('main.help_page') }}';"><i class="fa fa-info-circle"></i> <span>Help</span></li>
+                <li class="nav-item" onclick="window.location.href='{{ url_for('auth.logout') }}';" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
+            </ul>
+
+            <div class="nav-controls">
+                <button id="layoutToggle" class="nav-control-btn"><i class="fa fa-window-maximize"></i> <span>Topbar Mode</span></button>
+                <button id="modeToggle" class="nav-control-btn"><i class="fa fa-sun"></i> <span>Light Mode</span></button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            
+            <div class="topbar">
+                <div class="logo-container" id="pageTopbarLogo">
+                    <img id="logo" src="/static/logo-dark.svg" width="40">
+                    <h2>Help Center</h2>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <i class="fa fa-search"></i>
+                <input type="text" class="search-input" placeholder="Search help topics, guides, or FAQs...">
+            </div>
+
+            <div class="profile-grid">
+                <!-- Left Column -->
+                <div class="left-col">
+                    <div class="card">
+                        <h3><i class="fa fa-circle-question" style="color: var(--primary);"></i> Frequently Asked Questions</h3>
+                        
+                        <div class="faq-accordion">
+                            <div class="faq-item">
+                                <button class="faq-question" aria-expanded="false" aria-controls="faq1">
+                                    How does the prediction model work?
+                                    <i class="fa fa-chevron-down"></i>
+                                </button>
+                                <div class="faq-answer" id="faq1">
+                                    The CDSS uses a Random Forest Classifier trained on a large dataset of clinical symptoms. It analyzes the selected symptoms and calculates probabilities for various conditions based on learned patterns.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-question">
+                                    Is my medical data stored securely?
+                                    <i class="fa fa-chevron-down"></i>
+                                </button>
+                                <div class="faq-answer">
+                                    Yes, all data is stored locally in an encrypted database. We do not transmit patient-identifiable information over the internet without explicit authorization.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-question">
+                                    How accurate are the predictions?
+                                    <i class="fa fa-chevron-down"></i>
+                                </button>
+                                <div class="faq-answer">
+                                    Our model currently maintains a 98.4% accuracy score on validated test sets. However, it should only be used as a support tool by qualified medical professionals.
+                                </div>  
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-question">
+                                    Can I export reports as PDF?
+                                    <i class="fa fa-chevron-down"></i>
+                                </button>
+                                <div class="faq-answer">
+                                    Absolutely. Once a diagnosis is made, click the "Download Prescription" button to generate a professional PDF report. All generated reports are also archived in your history for 24/7 access.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-question">
+                                    What should I do if a symptom is not listed?
+                                    <i class="fa fa-chevron-down"></i>
+                                </button>
+                                <div class="faq-answer">
+                                    If a critical symptom is missing, please consult the "Advanced Diagnostics" section or contact system administration. Remember, this tool is a support system and should be used alongside clinical observation.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-question">
+                                    How do I reset my diagnostic history?
+                                    <i class="fa fa-chevron-down"></i>
+                                </button>
+                                <div class="faq-answer">
+                                    You can clear your entire history from the "History" page using the "Clear All" button. Please note that this action is permanent and cannot be reversed.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fa fa-book-open" style="color: var(--primary);"></i> Tutorials & Guides</h3>
+                        <div class="support-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px;">
+                            <div class="stat-card" style="cursor: pointer; padding: 24px;" onclick="window.location.href='{{ url_for('main.tutorial_page', topic='getting-started') }}';">
+                                <i class="fa fa-rocket" style="font-size: 1.8rem; margin-bottom: 12px; display: block; color: var(--primary);"></i>
+                                <h4 style="margin: 0 0 8px 0; font-size: 1.1rem;">Getting Started</h4>
+                                <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Learn the basics of CDSS</p>
+                            </div>
+                            <div class="stat-card" style="cursor: pointer; padding: 24px;" onclick="window.location.href='{{ url_for('main.tutorial_page', topic='using-checker') }}';">
+                                <i class="fa fa-stethoscope" style="font-size: 1.8rem; margin-bottom: 12px; display: block; color: var(--primary);"></i>
+                                <h4 style="margin: 0 0 8px 0; font-size: 1.1rem;">Using Checker</h4>
+                                <p style="margin: 0; font-size: 0.9rem; color: #64748b;">How to select symptoms</p>
+                            </div>
+                            <div class="stat-card" style="cursor: pointer; padding: 24px;" onclick="window.location.href='{{ url_for('main.tutorial_page', topic='viewing-history') }}';">
+                                <i class="fa fa-history" style="font-size: 1.8rem; margin-bottom: 12px; display: block; color: var(--primary);"></i>
+                                <h4 style="margin: 0 0 8px 0; font-size: 1.1rem;">Viewing History</h4>
+                                <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Managing past reports</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="right-col">
+                    <div class="card">
+                        <h3><i class="fa fa-life-ring" style="color: var(--primary);"></i> Support Options</h3>
+                        <div class="support-options">
+                            <div class="support-item">
+                                <i class="fa fa-envelope"></i>
+                                <div>
+                                    <h4>Technical Support</h4>
+                                    <p>support@cdss-clinic.com</p>
+                                </div>
+                            </div>
+                            <div class="support-item">
+                                <i class="fa fa-phone"></i>
+                                <div>
+                                    <h4>Emergency Hotline</h4>
+                                    <p>+1 (555) 000-8899</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3><i class="fa fa-shield-halved" style="color: var(--primary);"></i> System Status</h3>
+                        <div class="status-indicator">
+                            <div class="status-dot online"></div>
+                            <span>AI Engine: Operational</span>
+                        </div>
+                        <div class="status-indicator">
+                            <div class="status-dot online"></div>
+                            <span>Database: Synchronized</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <footer class="cdss-footer">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        &copy; 2026 CDSS &mdash; AI-Powered Clinical Decision Support System
+                    </div>
+                    <div class="footer-meta">
+                        <span>CDSS v1.0 (Build 2026)</span>
+                        <span id="footer-timestamp">Last Updated: --</span>
+                    </div>
+                </div>
+                <div class="footer-middle">
+                    "For educational and demonstration purposes only. Not intended for real medical diagnosis."
+                </div>
+
+                <div class="footer-bottom">
+                    <div class="footer-links">
+                        <a href="{{ url_for('main.help_page') }}">Help</a>
+                        <a href="#">Documentation</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Contact</a>
+                    </div>
+                    <div class="footer-badges">
+                        <span class="footer-badge">Flask</span>
+                        <span class="footer-badge">Python</span>
+                        <span class="footer-badge">SQLite</span>
+                        <span class="footer-badge">Machine Learning</span>
+                    </div>
+                    <div class="system-status">
+                        <div class="status-dot"></div> System Online
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // FAQ Accordion Logic
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.closest('.faq-item');
+                const isActive = item.classList.contains('active');
+                
+                // Close others
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                    button.setAttribute('aria-expanded', 'true');
+                } else {
+                    button.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

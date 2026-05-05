@@ -1,0 +1,259 @@
+/* Profile Page Styles */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px;
+}
+
+@media (max-width: 1024px) {
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.user-card {
+    text-align: center;
+    background: var(--card);
+    padding: 40px 24px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.avatar-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 24px;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #818cf8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: white;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+.avatar-glow {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 50%;
+    background: var(--primary);
+    filter: blur(10px);
+    opacity: 0.2;
+}
+
+.profile-completion {
+    margin-top: 24px;
+}
+
+.progress-ring-container {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 8px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    border: 1px solid rgba(0,0,0,0.05);
+    text-align: left;
+}
+
+.stat-card i {
+    font-size: 1.25rem;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: block;
+}
+
+.stat-card h3 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--text);
+}
+
+.stat-card p {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin: 4px 0 0;
+}
+
+.prof-info {
+    background: var(--card);
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.prof-info h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    color: #64748b;
+    font-weight: 500;
+}
+
+body.dark-mode .info-label {
+    color: #94a3b8;
+}
+
+.info-value {
+    font-weight: 600;
+    color: var(--text);
+}
+
+body.dark-mode .info-value {
+    color: #f8fafc;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 32px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    background: #e2e8f0;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -32px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border: 3px solid var(--primary);
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.timeline-content h4 {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.timeline-content span {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.security-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sec-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: var(--bg);
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.sec-btn:hover {
+    background: #f1f5f9;
+    transform: translateX(5px);
+}
+
+.sec-btn.danger {
+    color: var(--error);
+}
+
+.sec-btn.danger:hover {
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.mini-graph {
+    width: 100%;
+    height: 80px;
+    margin-top: 20px;
+}
+
+/* Achievement Badges */
+.badges-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.badge-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 12px 16px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s;
+}
+
+.badge-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(5px);
+}
+
+.badge-item i {
+    font-size: 1.25rem;
+}
+
+.badge-item span {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
