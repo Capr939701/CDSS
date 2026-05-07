@@ -45,6 +45,7 @@
     border: none;
     cursor: pointer;
     text-align: left;
+    font-size: 1.05rem;
     font-weight: 600;
     color: var(--text);
     transition: background 0.3s;

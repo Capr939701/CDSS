@@ -22,43 +22,7 @@
             box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
         }
 
-        .animation-box::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 2px;
-            background: linear-gradient(90deg, transparent, var(--primary), transparent);
-            animation: scanline 4s linear infinite;
-            z-index: 5;
-            opacity: 0.3;
-        }
 
-        @keyframes scanline {
-            0% { top: -10%; }
-            100% { top: 110%; }
-        }
-
-        .sim-cursor {
-            position: absolute;
-            width: 24px;
-            height: 24px;
-            background: white;
-            border-radius: 50%;
-            z-index: 100;
-            pointer-events: none;
-            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 0 15px white, 0 0 30px var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .sim-cursor::after {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--primary);
-            border-radius: 50%;
-        }
 
         .simulation-content {
             text-align: center;
@@ -105,7 +69,7 @@
             gap: 10px;
         }
         .mock-sidebar { background: var(--primary); opacity: 0.2; border-radius: 8px; }
-        .mock-card { background: rgba(255,255,255,0.1); border-radius: 8px; animation: pulseGlow 2s infinite; }
+        .mock-card { background: rgba(255,255,255,0.1); border-radius: 8px; }
         
         .mock-checker {
             width: 80%;
@@ -152,6 +116,41 @@
             padding: 0 12px;
         }
         .mock-pdf-icon { color: #ef4444; }
+
+        .text-bubble {
+            position: absolute;
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.4);
+            z-index: 101;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            max-width: 200px;
+            text-align: center;
+        }
+        .text-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px 6px 0;
+            border-style: solid;
+            border-color: var(--primary) transparent transparent transparent;
+        }
+        .text-bubble.show {
+            opacity: 1;
+            animation: bounceBubble 2s infinite;
+        }
+        @keyframes bounceBubble {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
     </style>
 </head>
 
@@ -166,12 +165,12 @@
                 <h2><i class="fa fa-heartbeat"></i> CDSS</h2>
             </div>
             <ul class="nav">
-                <li class="nav-item" onclick="navTo('{{ url_for('main.home') }}')"><i class="fa fa-home"></i> <span>Dashboard</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.history') }}')"><i class="fa fa-history"></i> <span>History</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.profile') }}')"><i class="fa fa-user"></i> <span>Profile</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.settings') }}')"><i class="fa fa-cog"></i> <span>Settings</span></li>
-                <li class="nav-item active" onclick="navTo('{{ url_for('main.help_page') }}')"><i class="fa fa-info-circle"></i> <span>Help</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('auth.logout') }}')" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.home') }}"><i class="fa fa-home"></i> <span>Dashboard</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.history') }}"><i class="fa fa-history"></i> <span>History</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.profile') }}"><i class="fa fa-user"></i> <span>Profile</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.settings') }}"><i class="fa fa-cog"></i> <span>Settings</span></li>
+                <li class="nav-item active" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.help_page') }}"><i class="fa fa-info-circle"></i> <span>Help</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('auth.logout') }}" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
             </ul>
 
             <div class="nav-controls">
@@ -195,26 +194,58 @@
                 <p>{{ content.description }}</p>
                 
                 <div class="animation-box" id="animationContainer">
-                    <div id="simCursor" class="sim-cursor"></div>
                     <div class="simulation-content" style="width: 100%; display: flex; justify-content: center; align-items: center;">
                         {% if topic == 'getting-started' %}
-                            <div class="mock-dashboard">
-                                <div class="mock-sidebar"></div>
-                                <div class="mock-card"></div>
-                                <div class="mock-card"></div>
-                                <div class="mock-card" style="grid-column: 2/4;"></div>
+                            <div class="mock-dashboard" style="position: relative;">
+                                <div class="text-bubble show" style="top: 35%; left: 50%; transform: translateX(-50%);">Your dashboard shows active diagnostics.</div>
+                                <div class="mock-sidebar" style="display: flex; flex-direction: column; align-items: center; padding-top: 10px; gap: 10px;">
+                                    <div style="width: 24px; height: 24px; background: var(--primary); border-radius: 6px;"></div>
+                                    <div style="width: 24px; height: 24px; background: rgba(255,255,255,0.1); border-radius: 6px;"></div>
+                                    <div style="width: 24px; height: 24px; background: rgba(255,255,255,0.1); border-radius: 6px;"></div>
+                                </div>
+                                <div style="display: flex; flex-direction: column; gap: 10px; grid-column: 2/4;">
+                                    <div style="height: 15px; width: 40%; background: rgba(255,255,255,0.1); border-radius: 8px;"></div>
+                                    <div style="display: flex; gap: 10px;">
+                                        <div class="mock-card" style="flex: 1; height: 60px;"></div>
+                                        <div class="mock-card" style="flex: 1; height: 60px;"></div>
+                                    </div>
+                                    <div class="mock-card" style="height: 60px;"></div>
+                                </div>
                             </div>
                         {% elif topic == 'using-checker' %}
-                            <div class="mock-checker">
-                                <div class="mock-checkbox"><div class="mock-check active"></div> <div style="width: 60px; height: 10px; background: rgba(255,255,255,0.2);"></div></div>
-                                <div class="mock-checkbox"><div class="mock-check"></div> <div style="width: 80px; height: 10px; background: rgba(255,255,255,0.2);"></div></div>
-                                <div class="mock-btn">PREDICT</div>
+                            <div class="mock-checker" style="position: relative; align-items: center;">
+                                <div class="text-bubble show" style="bottom: 100%; margin-bottom: 10px;">Select symptoms to analyze.</div>
+                                <div style="display: flex; gap: 15px; margin-bottom: 5px;">
+                                    <div style="width: 60px; height: 60px; border: 2px solid var(--primary); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--primary); background: rgba(var(--primary-rgb), 0.1);">
+                                        <i class="fa fa-temperature-high" style="margin-bottom: 5px; font-size: 1.2rem; animation: none; filter: none;"></i>
+                                        <span style="font-size: 0.6rem; font-weight: bold;">Fever</span>
+                                    </div>
+                                    <div style="width: 60px; height: 60px; border: 2px solid var(--primary); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--primary); background: rgba(var(--primary-rgb), 0.1);">
+                                        <i class="fa fa-head-side-cough" style="margin-bottom: 5px; font-size: 1.2rem; animation: none; filter: none;"></i>
+                                        <span style="font-size: 0.6rem; font-weight: bold;">Cough</span>
+                                    </div>
+                                    <div style="width: 60px; height: 60px; border: 2px solid rgba(255,255,255,0.1); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #64748b;">
+                                        <i class="fa fa-bed" style="margin-bottom: 5px; font-size: 1.2rem; animation: none; filter: none; color: inherit;"></i>
+                                        <span style="font-size: 0.6rem;">Fatigue</span>
+                                    </div>
+                                </div>
+                                <div class="mock-btn" style="width: 100%; max-width: 200px;">PREDICT</div>
                             </div>
                         {% elif topic == 'viewing-history' %}
-                            <div class="mock-history">
-                                <div class="mock-list-item"><div style="width: 100px; height: 8px; background: rgba(255,255,255,0.2);"></div> <i class="fa fa-file-pdf mock-pdf-icon"></i></div>
-                                <div class="mock-list-item"><div style="width: 120px; height: 8px; background: rgba(255,255,255,0.2);"></div> <i class="fa fa-file-pdf mock-pdf-icon"></i></div>
-                                <div class="mock-list-item"><div style="width: 90px; height: 8px; background: rgba(255,255,255,0.2);"></div> <i class="fa fa-file-pdf mock-pdf-icon"></i></div>
+                            <div class="mock-history" style="position: relative;">
+                                <div class="text-bubble show" style="top: -45px; right: -10px; transform: translateX(0);">Click the PDF icon to export a professional report.</div>
+                                <div class="mock-list-item" style="background: rgba(var(--primary-rgb), 0.2);">
+                                    <span style="font-size: 0.8rem; font-weight: 500; display: flex; align-items: center; gap: 8px;"><i class="fa fa-file-alt" style="margin: 0; font-size: 0.8rem; color: white; animation: none; filter: none;"></i> Viral Fever Report</span> 
+                                    <i class="fa fa-file-pdf mock-pdf-icon" style="margin: 0; animation: none; filter: none;"></i>
+                                </div>
+                                <div class="mock-list-item">
+                                    <span style="font-size: 0.8rem; font-weight: 500; display: flex; align-items: center; gap: 8px;"><i class="fa fa-file-alt" style="margin: 0; font-size: 0.8rem; color: white; animation: none; filter: none;"></i> Migraine Diagnosis</span> 
+                                    <i class="fa fa-file-pdf mock-pdf-icon" style="margin: 0; animation: none; filter: none;"></i>
+                                </div>
+                                <div class="mock-list-item">
+                                    <span style="font-size: 0.8rem; font-weight: 500; display: flex; align-items: center; gap: 8px;"><i class="fa fa-file-alt" style="margin: 0; font-size: 0.8rem; color: white; animation: none; filter: none;"></i> General Checkup</span> 
+                                    <i class="fa fa-file-pdf mock-pdf-icon" style="margin: 0; animation: none; filter: none;"></i>
+                                </div>
                             </div>
                         {% endif %}
                     </div>
@@ -225,17 +256,20 @@
                 <h3>What did we learn?</h3>
                 <ul style="line-height: 1.8; margin-top: 15px;">
                     {% if topic == 'getting-started' %}
-                        <li>How to navigate the main dashboard.</li>
-                        <li>Finding your way through the sidebar.</li>
+                        <li>The dashboard is your central hub for all AI diagnostics.</li>
+                        <li>Use the sidebar to navigate between Profile, History, and Settings.</li>
+                        <li>The system uses deep neural patterns to provide support.</li>
                     {% elif topic == 'using-checker' %}
-                        <li>Selecting clinical symptoms accurately.</li>
-                        <li>Understanding AI confidence metrics.</li>
+                        <li>Select all symptoms that apply to the current patient.</li>
+                        <li>The "Predict" button will pulse when the system is ready for analysis.</li>
+                        <li>Confidence scores show the AI's certainty in the diagnosis.</li>
                     {% elif topic == 'viewing-history' %}
-                        <li>Accessing previous diagnostic reports.</li>
-                        <li>Exporting data for clinical use.</li>
+                        <li>All previous prescriptions are automatically saved.</li>
+                        <li>Reports can be exported as professional PDF documents.</li>
+                        <li>History can be filtered and managed from the dedicated page.</li>
                     {% endif %}
                 </ul>
-                <button onclick="navTo('{{ url_for('main.help_page') }}')" class="pulse-btn" style="margin-top: 20px;">I Understand</button>
+                <button onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.help_page') }}" class="pulse-btn" style="margin-top: 20px;">I Understand</button>
             </div>
 
             <!-- Footer -->
@@ -276,7 +310,6 @@
 
     <script>
         // Professional Simulation Logic
-        const cursor = document.getElementById('simCursor');
         const container = document.getElementById('animationContainer');
         const content = document.querySelector('.simulation-content');
 
@@ -292,37 +325,7 @@
             container.appendChild(p);
         }
 
-        function move() {
-            const x = Math.random() * 80 + 10;
-            const y = Math.random() * 80 + 10;
-            cursor.style.left = x + '%';
-            cursor.style.top = y + '%';
 
-            // Random "Click" effect
-            if(Math.random() > 0.7) {
-                setTimeout(() => {
-                    cursor.style.transform = 'scale(0.8)';
-                    content.style.transform = 'scale(0.98)';
-                    
-                    // Specific mock interactions
-                    const mockBtn = document.querySelector('.mock-btn');
-                    if (mockBtn) {
-                        mockBtn.style.transform = 'scale(0.95)';
-                        setTimeout(() => mockBtn.style.transform = 'scale(1)', 100);
-                    }
-
-                    setTimeout(() => {
-                        cursor.style.transform = 'scale(1)';
-                        content.style.transform = 'scale(1)';
-                    }, 200);
-                }, 800);
-            }
-
-            setTimeout(move, 1500 + Math.random() * 1000);
-        }
-        
-        // Initial delay for smooth entrance
-        setTimeout(move, 500);
     </script>
 </body>
 </html>

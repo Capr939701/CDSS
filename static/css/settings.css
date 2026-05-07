@@ -72,10 +72,10 @@ input:checked + .slider:before {
 
 /* Dynamic AI Core Card */
 .matte-blue-card {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%) !important;
+    background: var(--primary) !important;
     color: white !important;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: none !important;
+    border: none !important;
 }
 
 .matte-blue-card p, .matte-blue-card .info-label, .matte-blue-card h3, .matte-blue-card span {

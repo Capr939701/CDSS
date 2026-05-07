@@ -24,12 +24,12 @@
             <h2><i class="fa fa-heartbeat"></i> CDSS</h2>
 
             <ul class="nav">
-                <li class="nav-item active" onclick="navTo('{{ url_for('main.home') }}')"><i class="fa fa-home"></i> <span>Dashboard</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.history') }}')"><i class="fa fa-history"></i> <span>History</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.profile') }}')"><i class="fa fa-user"></i> <span>Profile</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.settings') }}')"><i class="fa fa-cog"></i> <span>Settings</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.help_page') }}')"><i class="fa fa-info-circle"></i> <span>Help</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('auth.logout') }}')" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
+                <li class="nav-item active" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.home') }}"><i class="fa fa-home"></i> <span>Dashboard</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.history') }}"><i class="fa fa-history"></i> <span>History</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.profile') }}"><i class="fa fa-user"></i> <span>Profile</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.settings') }}"><i class="fa fa-cog"></i> <span>Settings</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.help_page') }}"><i class="fa fa-info-circle"></i> <span>Help</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('auth.logout') }}" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
             </ul>
 
             <div class="nav-controls">
@@ -148,135 +148,127 @@
                         <!-- AI Watermark -->
                         <div class="ai-stamp">AI GENERATED</div>
 
-                        <!-- Header -->
-                        <div class="presc-header">
-                            <div class="hospital-branding">
-                                <div class="hospital-info">
-                                    <h2 style="display: flex; align-items: center; gap: 10px;">
-                                        <i class="fa-solid fa-square-plus"
-                                            style="font-size: 1.8rem; color: var(--presc-primary);"></i>
-                                        CITY GENERAL CLINIC
-                                    </h2>
-                                    <p style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem;">
-                                        <i class="fa-solid fa-location-dot" style="font-size: 0.75rem;"></i>
-                                        123 Healthcare Ave, Medical District, NY 10001
-                                    </p>
-                                    <p style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem;">
-                                        <i class="fa-solid fa-phone" style="font-size: 0.75rem;"></i>
-                                        +1 (555) 000-8899 | License: #ML-2026-X99203
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="presc-meta">
-                                <span class="presc-id-badge">REF: <span id="prescId">--</span></span>
-                                <div class="presc-date-time" id="currentDate">Date: --/--/----</div>
-                            </div>
-                        </div>
+                        <!-- Top border like the image -->
+                        <div style="height: 12px; background: #1e3a8a; width: 100%;"></div>
 
-                        <!-- Patient Info -->
-                        <div class="patient-data-grid">
-                            <div class="data-item">
-                                <label>Patient Name</label>
-                                <span id="patientName">Anonymous</span>
-                            </div>
-                            <div class="data-item">
-                                <label>Age / Gender</label>
-                                <span id="patientAgeGender">32Y / Male</span>
-                            </div>
-                            <div class="data-item">
-                                <label>Patient ID</label>
-                                <span id="patientId">P-992038</span>
-                            </div>
-                            <div class="data-item">
-                                <label>Consultation</label>
-                                <span id="consultationType">Initial Diagnosis</span>
-                            </div>
-                        </div>
-
-                        <!-- Diagnosis Section -->
-                        <div class="diagnosis-section">
-                            <h4 class="section-title"><i class="fa fa-stethoscope"></i> Clinical Diagnosis</h4>
-                            <div class="diagnosis-summary">
-                                <div class="main-diagnosis">
-                                    <div class="disease-name" id="displayDisease">--</div>
-                                    <div class="severity-badge severity-moderate" id="severityBadge">
-                                        <i class="fa fa-circle-info"></i> <span id="severityLevel">Moderate
-                                            Severity</span>
+                        <div style="padding: 2.5rem 3rem;">
+                            <!-- Header -->
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1e3a8a; padding-bottom: 1rem;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <i class="fa-solid fa-staff-snake" style="font-size: 3rem; color: #64748b;"></i>
+                                    <div>
+                                        <h2 style="margin: 0; color: #1e3a8a; font-family: serif; font-size: 1.8rem; font-weight: normal; letter-spacing: 1px;">CITYVIEW</h2>
+                                        <div style="font-size: 0.8rem; letter-spacing: 2px; color: #64748b;">MEDICAL CLINIC</div>
                                     </div>
                                 </div>
-                                <div class="confidence-metric">
-                                    <div class="confidence-header">
-                                        <span>AI Confidence</span>
-                                        <span id="confidence">0%</span>
+                                <div style="text-align: right; font-size: 0.85rem; line-height: 1.4; color: #334155;">
+                                    <strong>Dr. ELIZABETH WRIGHT, MD, FACP</strong><br>
+                                    License No: 9876543<br>
+                                    123 Health Ave<br>
+                                    New York, NY 10001<br>
+                                    (212) 555-0100<br>
+                                    Fax: (212) 555-0101<br>
+                                    www.cityviewclinic.com
+                                </div>
+                            </div>
+
+                            <!-- Title -->
+                            <div style="text-align: center; margin: 1.5rem 0;">
+                                <h1 style="font-family: serif; font-size: 1.6rem; letter-spacing: 2px; margin: 0; color: #0f172a;">PRESCRIPTION</h1>
+                            </div>
+
+                            <!-- Patient Info -->
+                            <div style="background: #e2e8f0; padding: 4px 12px; font-weight: bold; font-size: 0.85rem; margin-bottom: 1rem; color: #334155;">PATIENT INFORMATION</div>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 0.9rem; margin-bottom: 0.8rem; color: #0f172a;">
+                                <div>Patient Name: <span id="patientName" style="border-bottom: 1px solid #0f172a; display: inline-block; min-width: 250px;">Anonymous</span></div>
+                                <div>Patient No: <span id="patientId" style="border-bottom: 1px solid #0f172a; display: inline-block; min-width: 150px;">ID-000000</span></div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 0.9rem; margin-bottom: 1.5rem; color: #0f172a;">
+                                <div>Date of Birth: <span id="patientAgeGender" style="border-bottom: 1px solid #0f172a; display: inline-block; min-width: 150px;">32Y / Male</span></div>
+                                <div>Date: <span id="currentDate" style="border-bottom: 1px solid #0f172a; display: inline-block; min-width: 150px;">--/--/----</span></div>
+                            </div>
+
+                            <div style="border-bottom: 2px solid #94a3b8; margin-bottom: 1.5rem;"></div>
+
+                            <!-- Rx Body -->
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                                <div style="font-size: 4rem; font-family: serif; line-height: 1; color: #0f172a;">&#8471;</div>
+                                <div style="flex: 1;">
+                                    <table style="width: 100%; border-collapse: collapse; margin-top: 1.5rem; color: #0f172a;">
+                                        <thead>
+                                            <tr style="text-align: left; font-size: 0.8rem; font-weight: bold;">
+                                                <th style="padding-bottom: 8px;">MEDICATION & STRENGTH</th>
+                                                <th style="padding-bottom: 8px;">SIG (Instructions/Dosage)</th>
+                                                <th style="padding-bottom: 8px;">QUANTITY</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td style="border-bottom: 1px solid #cbd5e1; padding: 12px 0;"><span id="displayMedicine" style="font-weight: bold;">--</span></td>
+                                                <td style="border-bottom: 1px solid #cbd5e1; padding: 12px 0;" id="displayDosage">--</td>
+                                                <td style="border-bottom: 1px solid #cbd5e1; padding: 12px 0;">As prescribed</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div style="font-size: 0.9rem; margin-bottom: 2rem; color: #0f172a;">Refills: <span style="border-bottom: 1px solid #0f172a; display: inline-block; width: 40px; text-align: center;">0</span> times <span style="border-bottom: 1px solid #0f172a; display: inline-block; width: 300px;"></span></div>
+                            
+                            <div style="border-bottom: 2px solid #94a3b8; margin-bottom: 1.5rem;"></div>
+
+                            <!-- Instructions & Notes (including AI Diagnosis logic hidden inside traditional layout) -->
+                            <div style="margin-bottom: 2rem; font-size: 0.9rem; color: #0f172a;">
+                                <div style="display: none;">
+                                    <span id="consultationType">Initial Diagnosis</span>
+                                </div>
+
+                                <div style="margin-bottom: 15px; display: flex; align-items: baseline; gap: 10px;">
+                                    <strong>Diagnosis/Chief Complaint:</strong> 
+                                    <span id="displayDisease" style="border-bottom: 1px solid #0f172a; flex: 1; display: inline-block;">--</span>
+                                </div>
+                                
+                                <!-- AI Confidence Block -->
+                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px; background: rgba(0,0,0,0.02); padding: 10px; border-radius: 4px; border: 1px dashed #cbd5e1;">
+                                    <div class="severity-badge severity-moderate" id="severityBadge" style="font-size: 0.75rem;">
+                                        <i class="fa fa-circle-info"></i> <span id="severityLevel">Moderate Severity</span>
                                     </div>
-                                    <div class="conf-bar">
-                                        <div class="conf-fill" id="progressFill" style="width: 0%"></div>
+                                    <div style="flex: 1; max-width: 250px;">
+                                        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 4px; color: #64748b;">
+                                            <span>AI Diagnostic Confidence</span><span id="confidence">0%</span>
+                                        </div>
+                                        <div style="height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+                                            <div id="progressFill" style="height: 100%; background: var(--primary); width: 0%;"></div>
+                                        </div>
                                     </div>
+                                    <div style="font-size: 0.7rem; color: #94a3b8; text-align: right;">REF: <span id="prescId">--</span></div>
+                                </div>
+
+                                <div style="margin-bottom: 15px;">
+                                    <strong>Special Instructions:</strong>
+                                    <ul style="margin-top: 6px; padding-left: 20px; color: #334155;">
+                                        <li id="displayAdvice">--</li>
+                                        <li id="displayInstructions">--</li>
+                                    </ul>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Medication Table -->
-                        <h4 class="section-title" style="padding-left: 2rem;"><i class="fa fa-pills"></i> Prescribed
-                            Medication</h4>
-                        <div class="medication-table-wrapper">
-                            <table class="med-table">
-                                <thead>
-                                    <tr>
-                                        <th>MEDICINE</th>
-                                        <th>DOSAGE</th>
-                                        <th>FREQUENCY</th>
-                                        <th>DURATION</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><span class="med-name" id="displayMedicine">--</span></td>
-                                        <td id="displayDosage">--</td>
-                                        <td><span class="frequency-tag">Twice Daily</span></td>
-                                        <td>7 Days</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
+                            <div style="border-bottom: 2px solid #94a3b8; margin-bottom: 1rem;"></div>
 
-                        <!-- Advice & Precautions -->
-                        <div class="advice-grid">
-                            <div class="advice-card">
-                                <h4><i class="fa fa-hand-holding-heart" style="color: var(--presc-success);"></i>
-                                    Clinical Advice</h4>
-                                <ul class="advice-list">
-                                    <li id="displayAdvice">--</li>
-                                    <li>Monitor temperature every 4 hours.</li>
-                                </ul>
-                            </div>
-                            <div class="advice-card">
-                                <h4><i class="fa fa-shield-virus" style="color: var(--presc-warning);"></i> Recovery
-                                    Instructions</h4>
-                                <ul class="advice-list">
-                                    <li id="displayInstructions">--</li>
-                                    <li>Return for follow-up if symptoms persist for >3 days.</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- Footer -->
-                        <div class="presc-footer">
-                            <div class="verification-area">
-                                <div class="qr-placeholder">
-                                    <i class="fa fa-qrcode fa-2x"></i>
+                            <!-- Footer -->
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 1rem; color: #0f172a;">
+                                <div>
+                                    <strong>PHYSICIAN SIGNATURE & STAMP:</strong> <span style="border-bottom: 1px solid #0f172a; display: inline-block; width: 250px;"></span><br>
+                                    <span style="font-size: 0.75rem; color: #64748b;">Valid for 1 year from date unless noted.</span>
                                 </div>
-                                <div class="verification-text">
-                                    <p><b>Digitally Verified Prescription</b></p>
-                                    <p>Auth ID: CDSS-AUTH-88219</p>
-                                    <p>Generated by AI-Powered Support System</p>
+                                <div>
+                                    <strong>Date:</strong> <span style="border-bottom: 1px solid #0f172a; display: inline-block; width: 120px;"></span>
                                 </div>
                             </div>
-                            <div class="signature-block">
-                                <div class="sig-line"></div>
-                                <div class="sig-title">Dr. Marcus Thorne (Lead Physician)</div>
-                                <p style="font-size: 0.7rem; color: var(--presc-secondary);">Registered Medical Officer
-                                </p>
+                            
+                            <div style="font-size: 0.9rem; color: #0f172a;">
+                                <strong>Dispensary Location (Optional):</strong> <span style="border-bottom: 1px solid #0f172a; display: inline-block; width: 300px;"></span>
                             </div>
                         </div>
                     </div>
