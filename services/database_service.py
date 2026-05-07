@@ -2,9 +2,13 @@ import sqlite3
 import json
 import os
 from datetime import datetime
-from services.prescription_service import PrescriptionService
 from utils.logger import logger
 from utils.helpers import time_function
+
+# Resolve the project root directory relative to this file so that
+# paths work regardless of the current working directory.
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_PRESCRIPTIONS_DIR = os.path.join(_PROJECT_ROOT, "prescriptions")
 
 class DatabaseService:
     def __init__(self, db_path="cdss.db"):
@@ -96,7 +100,8 @@ class DatabaseService:
             disease = data.get("predicted_disease", "Prescription")
             timestamp_str = datetime.now().strftime("%Y%m%d_%H%M%S")
             filename = f"{disease.replace(' ', '_')}_{timestamp_str}.pdf"
-            output_path = os.path.join("prescriptions", filename)
+            os.makedirs(_PRESCRIPTIONS_DIR, exist_ok=True)
+            output_path = os.path.join(_PRESCRIPTIONS_DIR, filename)
             
             with sqlite3.connect(self.db_path) as conn:
                 cursor = conn.cursor()
@@ -118,8 +123,10 @@ class DatabaseService:
                 new_id = cursor.lastrowid
                 conn.commit()
 
-            # Generate and save PDF to prescriptions/ folder
+            # Generate and save PDF to prescriptions/ folder.
+            # Import is deferred here to avoid a circular import at module load time.
             try:
+                from services.prescription_service import PrescriptionService  # noqa: PLC0415
                 data["id"] = new_id
                 PrescriptionService.generate_pdf(data, output_path=output_path)
                 logger.info(f"Prescription PDF saved to: {output_path}")
@@ -149,7 +156,7 @@ class DatabaseService:
                     item = dict(row)
                     try:
                         item["symptoms"] = json.loads(item["symptoms"])
-                    except:
+                    except (json.JSONDecodeError, TypeError, ValueError):
                         item["symptoms"] = {}
                     item["date"] = item["timestamp"]
                     history.append(item)
