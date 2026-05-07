@@ -179,6 +179,13 @@ function viewPrescription(item) {
     document.getElementById("modalDate").innerText =
         "Date: " + (item.date ? new Date(item.date).toLocaleDateString() : "N/A");
 
+    // Populate Patient Info
+    document.getElementById("modalPatientName").innerText = item.patient_name || "Anonymous";
+    document.getElementById("modalPatientId").innerText = item.patient_id || "N/A";
+    document.getElementById("modalPatientDob").innerText = item.patient_dob || "N/A";
+    document.getElementById("modalPatientWeight").innerText = item.patient_weight || "--";
+    document.getElementById("modalPatientAllergies").innerText = item.patient_allergies || "None";
+
     const dlBtn = document.getElementById("modalDownloadBtn");
     dlBtn.onclick = () => {
         const originalContent = dlBtn.innerHTML;

@@ -630,3 +630,98 @@ body.disable-animations *::after {
         justify-content: flex-start;
     }
 }
+
+/* Patient Info Card Styles */
+.patient-form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.patient-form-row {
+    display: flex;
+    gap: 24px;
+    align-items: flex-end;
+}
+
+.patient-form-row.full-width {
+    width: 100%;
+}
+
+.input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text);
+    opacity: 0.8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.input-group input {
+    background: rgba(var(--primary-rgb), 0.03);
+    border: 1px solid rgba(0,0,0,0.1);
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    transition: all 0.2s;
+}
+
+.dark-mode .input-group input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: rgba(var(--primary-rgb), 0.05);
+    box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.1);
+}
+
+.allergy-group input::placeholder {
+    color: var(--error);
+    opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+    .patient-form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* PDF Export High-Contrast Mode */
+.pdf-export-mode {
+    background: #ffffff !important;
+}
+
+.pdf-export-mode * {
+    color: #000000 !important;
+    border-color: #000000 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+}
+
+.pdf-export-mode .ai-stamp {
+    color: rgba(0, 0, 0, 0.05) !important; /* Keep watermark subtle but visible */
+}
+
+.pdf-export-mode .severity-badge {
+    border-width: 1px !important;
+    border-style: solid !important;
+}
+
+.pdf-export-mode #progressFill {
+    background: #000000 !important;
+}

@@ -50,6 +50,58 @@
                 </div>
             </div>
 
+            <!-- Patient Information Panel -->
+            <div class="card patient-info-card" style="margin-bottom: 24px;">
+                <h2 style="margin-bottom: 20px;"><i class="fa fa-user-medical"></i> Patient Information</h2>
+                
+                <div class="patient-form-grid">
+                    <!-- Row 1: Administrative Identifiers -->
+                    <div class="patient-form-row">
+                        <div class="input-group">
+                            <label><i class="fa fa-id-card"></i> Full Legal Name</label>
+                            <input type="text" id="patient_name_input" placeholder="e.g. John Doe">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa fa-fingerprint"></i> Patient ID / MRN</label>
+                            <input type="text" id="patient_id_input" placeholder="ID-000000">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa fa-calendar-day"></i> Date of Birth</label>
+                            <input type="text" id="patient_dob_input" placeholder="DD/MM/YYYY">
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Physical Vitals -->
+                    <div class="patient-form-row">
+                        <div class="input-group">
+                            <label><i class="fa fa-weight-hanging"></i> Weight (kg)</label>
+                            <input type="number" id="patient_weight_input" placeholder="0.0">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa fa-heart-pulse"></i> Blood Pressure (mmHg)</label>
+                            <input type="text" id="patient_bp_input" placeholder="120/80">
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa fa-thermometer-half"></i> Temperature (°C)</label>
+                            <input type="number" step="0.1" id="patient_temp_input" placeholder="36.5">
+                        </div>
+                    </div>
+
+                    <!-- Row 3: History & Overrides -->
+                    <div class="patient-form-row full-width">
+                        <div class="input-group allergy-group">
+                            <label style="color: var(--error); font-weight: 700;"><i class="fa fa-triangle-exclamation"></i> KNOWN ALLERGIES</label>
+                            <input type="text" id="patient_allergies_input" placeholder="! List any known allergies here (or 'None')" style="border-color: var(--error); background: rgba(239, 68, 68, 0.05);">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disclaimer -->
+                <div style="margin-top: 15px; font-size: 0.75rem; color: #64748b; font-style: italic; display: flex; align-items: center; gap: 8px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 12px;">
+                    <i class="fa fa-info-circle"></i> Disclaimer: These data entries are fixed as this is a non-production environment for demonstration purposes only.
+                </div>
+            </div>
+
             <div class="card">
                 <h2><i class="fa fa-stethoscope"></i> Symptom Checker</h2>
 
@@ -145,24 +197,21 @@
 
                 <div class="prescription-wrapper">
                     <div class="prescription-card" id="prescriptionPaper">
-                        <!-- AI Watermark -->
-                        <div class="ai-stamp">AI GENERATED</div>
-
                         <!-- Top border like the image -->
                         <div style="height: 12px; background: #1e3a8a; width: 100%;"></div>
 
                         <div style="padding: 2.5rem 3rem;">
                             <!-- Header -->
-                            <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1e3a8a; padding-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1e3a8a; padding-bottom: 1.5rem;">
                                 <div style="display: flex; align-items: center; gap: 12px;">
-                                    <i class="fa-solid fa-staff-snake" style="font-size: 3rem; color: #64748b;"></i>
+                                    <i class="fa-solid fa-staff-snake" style="font-size: 3rem; color: #1e3a8a;"></i>
                                     <div>
-                                        <h2 style="margin: 0; color: #1e3a8a; font-family: serif; font-size: 1.8rem; font-weight: normal; letter-spacing: 1px;">CITYVIEW</h2>
-                                        <div style="font-size: 0.8rem; letter-spacing: 2px; color: #64748b;">MEDICAL CLINIC</div>
+                                        <h2 style="margin: 0; color: #1e3a8a; font-family: serif; font-size: 2rem; font-weight: normal; letter-spacing: 1px;">CITYVIEW</h2>
+                                        <div style="font-size: 0.85rem; letter-spacing: 2px; color: #1e3a8a; font-weight: bold;">MEDICAL CLINIC</div>
                                     </div>
                                 </div>
-                                <div style="text-align: right; font-size: 0.85rem; line-height: 1.4; color: #334155;">
-                                    <strong>Dr. ELIZABETH WRIGHT, MD, FACP</strong><br>
+                                <div style="text-align: right; font-size: 0.9rem; line-height: 1.5; color: #1e293b;">
+                                    <strong style="font-size: 1rem;">Dr. ELIZABETH WRIGHT, MD, FACP</strong><br>
                                     License No: 9876543<br>
                                     123 Health Ave<br>
                                     New York, NY 10001<br>
@@ -178,36 +227,36 @@
                             </div>
 
                             <!-- Patient Info -->
-                            <div style="background: #e2e8f0; padding: 4px 12px; font-weight: bold; font-size: 0.85rem; margin-bottom: 1rem; color: #334155;">PATIENT INFORMATION</div>
+                            <div style="background: #cbd5e1; padding: 6px 15px; font-weight: bold; font-size: 0.9rem; margin-bottom: 1.5rem; color: #0f172a;">PATIENT INFORMATION</div>
                             
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 0.9rem; margin-bottom: 0.8rem; color: #0f172a;">
-                                <div>Patient Name: <span id="patientName" style="border-bottom: 1px solid #0f172a; display: inline-block; min-width: 250px;">Anonymous</span></div>
-                                <div>Patient No: <span id="patientId" style="border-bottom: 1px solid #0f172a; display: inline-block; min-width: 150px;">ID-000000</span></div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; font-size: 1rem; margin-bottom: 1.2rem; color: #0f172a;">
+                                <div>Patient Name: <span id="patientName" style="border-bottom: 2px solid #0f172a; display: inline-block; min-width: 250px; font-weight: 600;">Anonymous</span></div>
+                                <div>Patient No: <span id="patientId" style="border-bottom: 2px solid #0f172a; display: inline-block; min-width: 150px; font-weight: 600;">ID-000000</span></div>
                             </div>
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 0.9rem; margin-bottom: 1.5rem; color: #0f172a;">
-                                <div>Date of Birth: <span id="patientAgeGender" style="border-bottom: 1px solid #0f172a; display: inline-block; min-width: 150px;">32Y / Male</span></div>
-                                <div>Date: <span id="currentDate" style="border-bottom: 1px solid #0f172a; display: inline-block; min-width: 150px;">--/--/----</span></div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; font-size: 1rem; margin-bottom: 2rem; color: #0f172a;">
+                                <div>Date of Birth: <span id="patientAgeGender" style="border-bottom: 2px solid #0f172a; display: inline-block; min-width: 150px; font-weight: 600;">32Y / Male</span></div>
+                                <div>Date: <span id="currentDate" style="border-bottom: 2px solid #0f172a; display: inline-block; min-width: 150px; font-weight: 600;">--/--/----</span></div>
                             </div>
 
                             <div style="border-bottom: 2px solid #94a3b8; margin-bottom: 1.5rem;"></div>
 
                             <!-- Rx Body -->
-                            <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
-                                <div style="font-size: 4rem; font-family: serif; line-height: 1; color: #0f172a;">&#8471;</div>
+                            <div style="display: flex; gap: 1.5rem; margin-bottom: 2rem;">
+                                <div style="font-size: 5rem; font-family: serif; line-height: 1; color: #0f172a;">&#8471;</div>
                                 <div style="flex: 1;">
-                                    <table style="width: 100%; border-collapse: collapse; margin-top: 1.5rem; color: #0f172a;">
+                                    <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; color: #0f172a;">
                                         <thead>
-                                            <tr style="text-align: left; font-size: 0.8rem; font-weight: bold;">
-                                                <th style="padding-bottom: 8px;">MEDICATION & STRENGTH</th>
-                                                <th style="padding-bottom: 8px;">SIG (Instructions/Dosage)</th>
-                                                <th style="padding-bottom: 8px;">QUANTITY</th>
+                                            <tr style="text-align: left; font-size: 0.9rem; font-weight: bold; color: #1e293b;">
+                                                <th style="padding-bottom: 12px; border-bottom: 2px solid #0f172a;">MEDICATION & STRENGTH</th>
+                                                <th style="padding-bottom: 12px; border-bottom: 2px solid #0f172a;">SIG (Instructions/Dosage)</th>
+                                                <th style="padding-bottom: 12px; border-bottom: 2px solid #0f172a;">QUANTITY</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr>
-                                                <td style="border-bottom: 1px solid #cbd5e1; padding: 12px 0;"><span id="displayMedicine" style="font-weight: bold;">--</span></td>
-                                                <td style="border-bottom: 1px solid #cbd5e1; padding: 12px 0;" id="displayDosage">--</td>
-                                                <td style="border-bottom: 1px solid #cbd5e1; padding: 12px 0;">As prescribed</td>
+                                            <tr style="font-size: 1.1rem;">
+                                                <td style="border-bottom: 1px solid #94a3b8; padding: 15px 0;"><span id="displayMedicine" style="font-weight: bold;">--</span></td>
+                                                <td style="border-bottom: 1px solid #94a3b8; padding: 15px 0;" id="displayDosage">--</td>
+                                                <td style="border-bottom: 1px solid #94a3b8; padding: 15px 0; font-weight: 500;">As prescribed</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -218,38 +267,34 @@
                             
                             <div style="border-bottom: 2px solid #94a3b8; margin-bottom: 1.5rem;"></div>
 
-                            <!-- Instructions & Notes (including AI Diagnosis logic hidden inside traditional layout) -->
-                            <div style="margin-bottom: 2rem; font-size: 0.9rem; color: #0f172a;">
-                                <div style="display: none;">
-                                    <span id="consultationType">Initial Diagnosis</span>
-                                </div>
-
-                                <div style="margin-bottom: 15px; display: flex; align-items: baseline; gap: 10px;">
-                                    <strong>Diagnosis/Chief Complaint:</strong> 
-                                    <span id="displayDisease" style="border-bottom: 1px solid #0f172a; flex: 1; display: inline-block;">--</span>
+                            <!-- Instructions & Notes -->
+                            <div style="margin-bottom: 2.5rem; font-size: 1rem; color: #0f172a;">
+                                <div style="margin-bottom: 20px; display: flex; align-items: baseline; gap: 10px;">
+                                    <strong style="font-size: 1.1rem;">Diagnosis/Chief Complaint:</strong> 
+                                    <span id="displayDisease" style="border-bottom: 2px solid #0f172a; flex: 1; display: inline-block; font-weight: 600; padding-bottom: 2px;">--</span>
                                 </div>
                                 
                                 <!-- AI Confidence Block -->
-                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px; background: rgba(0,0,0,0.02); padding: 10px; border-radius: 4px; border: 1px dashed #cbd5e1;">
-                                    <div class="severity-badge severity-moderate" id="severityBadge" style="font-size: 0.75rem;">
+                                <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px; background: rgba(0,0,0,0.04); padding: 12px; border-radius: 6px; border: 1px solid #94a3b8;">
+                                    <div class="severity-badge severity-moderate" id="severityBadge" style="font-size: 0.85rem; background: #f59e0b; color: white; border: none;">
                                         <i class="fa fa-circle-info"></i> <span id="severityLevel">Moderate Severity</span>
                                     </div>
-                                    <div style="flex: 1; max-width: 250px;">
-                                        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 4px; color: #64748b;">
+                                    <div style="flex: 1; max-width: 300px;">
+                                        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; color: #1e293b; font-weight: bold;">
                                             <span>AI Diagnostic Confidence</span><span id="confidence">0%</span>
                                         </div>
-                                        <div style="height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
-                                            <div id="progressFill" style="height: 100%; background: var(--primary); width: 0%;"></div>
+                                        <div style="height: 8px; background: #cbd5e1; border-radius: 4px; overflow: hidden;">
+                                            <div id="progressFill" style="height: 100%; background: #1e3a8a; width: 0%;"></div>
                                         </div>
                                     </div>
-                                    <div style="font-size: 0.7rem; color: #94a3b8; text-align: right;">REF: <span id="prescId">--</span></div>
+                                    <div style="font-size: 0.8rem; color: #1e293b; text-align: right; font-weight: bold;">REF: <span id="prescId">--</span></div>
                                 </div>
 
-                                <div style="margin-bottom: 15px;">
-                                    <strong>Special Instructions:</strong>
-                                    <ul style="margin-top: 6px; padding-left: 20px; color: #334155;">
-                                        <li id="displayAdvice">--</li>
-                                        <li id="displayInstructions">--</li>
+                                <div style="margin-bottom: 20px;">
+                                    <strong style="font-size: 1.1rem;">Special Instructions:</strong>
+                                    <ul style="margin-top: 8px; padding-left: 25px; color: #0f172a; line-height: 1.6;">
+                                        <li id="displayAdvice" style="font-weight: 500;">--</li>
+                                        <li id="displayInstructions" style="font-weight: 500;">--</li>
                                     </ul>
                                 </div>
                             </div>
@@ -257,18 +302,23 @@
                             <div style="border-bottom: 2px solid #94a3b8; margin-bottom: 1rem;"></div>
 
                             <!-- Footer -->
-                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 1rem; color: #0f172a;">
+                            <div style="display: flex; justify-content: space-between; font-size: 1rem; margin-bottom: 1.5rem; color: #0f172a;">
                                 <div>
-                                    <strong>PHYSICIAN SIGNATURE & STAMP:</strong> <span style="border-bottom: 1px solid #0f172a; display: inline-block; width: 250px;"></span><br>
-                                    <span style="font-size: 0.75rem; color: #64748b;">Valid for 1 year from date unless noted.</span>
+                                    <strong>PHYSICIAN SIGNATURE & STAMP:</strong> <span style="border-bottom: 2px solid #0f172a; display: inline-block; width: 300px;"></span><br>
+                                    <span style="font-size: 0.8rem; color: #334155; font-style: italic;">Valid for 1 year from date unless noted.</span>
                                 </div>
                                 <div>
-                                    <strong>Date:</strong> <span style="border-bottom: 1px solid #0f172a; display: inline-block; width: 120px;"></span>
+                                    <strong>Date:</strong> <span style="border-bottom: 2px solid #0f172a; display: inline-block; width: 150px;"></span>
                                 </div>
                             </div>
                             
-                            <div style="font-size: 0.9rem; color: #0f172a;">
-                                <strong>Dispensary Location (Optional):</strong> <span style="border-bottom: 1px solid #0f172a; display: inline-block; width: 300px;"></span>
+                            <div style="font-size: 1rem; color: #0f172a; margin-bottom: 2.5rem;">
+                                <strong>Dispensary Location (Optional):</strong> <span style="border-bottom: 2px solid #0f172a; display: inline-block; width: 350px;"></span>
+                            </div>
+
+                            <!-- Final Demo Disclaimer -->
+                            <div style="border-top: 1px solid #cbd5e1; padding-top: 15px; font-size: 0.75rem; color: #475569; text-align: center; font-style: italic; line-height: 1.4;">
+                                Disclaimer: These data entries are fixed as this is a non-production environment for demonstration purposes only.
                             </div>
                         </div>
                     </div>
@@ -323,6 +373,28 @@
     <script src="{{ url_for('static', filename='js/disease_data.js') }}"></script>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
+    <script>
+        // Auto-populate Patient Information with Random Data
+        document.addEventListener('DOMContentLoaded', function() {
+            const names = ["John Doe", "Jane Smith", "Alex Johnson", "Sam Wilson", "Emily Davis"];
+            const patientIds = ["MRN-992038", "MRN-112045", "MRN-884920", "MRN-332190", "MRN-774021"];
+            const dobs = ["12/05/1992", "24/08/1985", "03/11/1998", "15/01/1976", "29/09/2001"];
+            const weights = ["72.5", "65.0", "81.2", "58.4", "90.0"];
+            const bps = ["120/80", "118/75", "130/85", "110/70", "125/82"];
+            const temps = ["36.5", "36.8", "37.1", "36.4", "36.6"];
+            const allergies = ["None", "Peanuts", "Penicillin", "Dust Mites", "None"];
+
+            const index = Math.floor(Math.random() * names.length);
+
+            document.getElementById('patient_name_input').value = names[index];
+            document.getElementById('patient_id_input').value = patientIds[index];
+            document.getElementById('patient_dob_input').value = dobs[index];
+            document.getElementById('patient_weight_input').value = weights[index];
+            document.getElementById('patient_bp_input').value = bps[index];
+            document.getElementById('patient_temp_input').value = temps[index];
+            document.getElementById('patient_allergies_input').value = allergies[index];
+        });
+    </script>
 </body>
 
 </html>

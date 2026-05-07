@@ -33,11 +33,22 @@ class DatabaseService:
                         timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
                     )
                 """)
-                # Migration: Add user_id column if it doesn't exist
-                try:
-                    conn.execute("ALTER TABLE predictions ADD COLUMN user_id INTEGER")
-                except sqlite3.OperationalError:
-                    pass # Column already exists
+                # Migration: Add patient info columns
+                columns_to_add = [
+                    ("user_id", "INTEGER"),
+                    ("patient_name", "TEXT"),
+                    ("patient_id", "TEXT"),
+                    ("patient_dob", "TEXT"),
+                    ("patient_weight", "TEXT"),
+                    ("patient_bp", "TEXT"),
+                    ("patient_temp", "TEXT"),
+                    ("patient_allergies", "TEXT")
+                ]
+                for col_name, col_type in columns_to_add:
+                    try:
+                        conn.execute(f"ALTER TABLE predictions ADD COLUMN {col_name} {col_type}")
+                    except sqlite3.OperationalError:
+                        pass # Column already exists
                 
                 conn.execute("""
                     CREATE TABLE IF NOT EXISTS users (
@@ -108,8 +119,9 @@ class DatabaseService:
                 cursor.execute("""
                     INSERT INTO predictions (
                         user_id, symptoms, predicted_disease, confidence, medicine, dosage, 
-                        prescription, general_instructions
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                        prescription, general_instructions, patient_name, patient_id, 
+                        patient_dob, patient_weight, patient_bp, patient_temp, patient_allergies
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, (
                     user_id,
                     symptoms_json,
@@ -118,7 +130,14 @@ class DatabaseService:
                     data.get("medicine", "N/A"),
                     data.get("dosage", "N/A"),
                     data.get("prescription", "N/A"),
-                    data.get("general_instructions", "N/A")
+                    data.get("general_instructions", "N/A"),
+                    data.get("patient_name", "Anonymous"),
+                    data.get("patient_id", "N/A"),
+                    data.get("patient_dob", "N/A"),
+                    data.get("patient_weight", "N/A"),
+                    data.get("patient_bp", "N/A"),
+                    data.get("patient_temp", "N/A"),
+                    data.get("patient_allergies", "None")
                 ))
                 new_id = cursor.lastrowid
                 conn.commit()

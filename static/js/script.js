@@ -73,8 +73,22 @@ document.getElementById("form").onsubmit = async (e) => {
         document.getElementById("patientAgeGender").innerText = `${patient.age}Y / ${patient.gender}`;
         document.getElementById("patientId").innerText = "P-" + Math.floor(Math.random() * 900000 + 100000);
 
+        // Collect Patient Data
+        const patientData = {
+            patient_name: document.getElementById('patient_name_input').value,
+            patient_id: document.getElementById('patient_id_input').value,
+            patient_dob: document.getElementById('patient_dob_input').value,
+            patient_weight: document.getElementById('patient_weight_input').value,
+            patient_bp: document.getElementById('patient_bp_input').value,
+            patient_temp: document.getElementById('patient_temp_input').value,
+            patient_allergies: document.getElementById('patient_allergies_input').value
+        };
+
+        // Combine with prediction result
+        const fullData = { ...result, ...patientData };
+
         // Save structured data to server automatically
-        const saveResult = await saveToServer(result);
+        const saveResult = await saveToServer(fullData);
         currentPredictionId = saveResult;
         
         if (currentPredictionId) {
@@ -202,71 +216,53 @@ async function downloadPDF() {
     btn.disabled  = true;
 
     try {
-        // ── 1. Capture the prescription card as a high-res canvas ──────────
+        // ── 1. Preparation: Add high-contrast class ────────────────────────
+        element.classList.add("pdf-export-mode");
+
+        // ── 2. Capture the prescription card ───────────────────────────────
         const canvas = await html2canvas(element, {
-            scale           : 2,           // 2× for sharp output
+            scale           : 3,           // Increased scale for ultra-sharp text
             useCORS         : true,
             allowTaint      : true,
-            backgroundColor : "#ffffff",   // force white bg so no transparency issues
-            scrollX         : 0,
-            scrollY         : -window.scrollY,
+            backgroundColor : "#ffffff",   
             logging         : false
         });
 
-        // ── 2. Build jsPDF document ────────────────────────────────────────
+        // Remove high-contrast class after capture
+        element.classList.remove("pdf-export-mode");
+
+        // ── 3. Build jsPDF document (Force Single Page) ────────────────────
         const { jsPDF } = window.jspdf;
         const pdf        = new jsPDF("p", "mm", "a4");
 
-        const margin      = 10;                               // mm
+        const margin      = 12;                               // Standard medical margins
         const pageW       = pdf.internal.pageSize.getWidth(); // 210 mm
         const pageH       = pdf.internal.pageSize.getHeight();// 297 mm
         const contentW    = pageW - margin * 2;
-
-        // Convert canvas px → mm  (scale:2 means 2 canvas px = 1 screen px @ 96 dpi)
-        // 1 inch = 25.4 mm, 96 px/in → 1 px = 25.4/96 mm ≈ 0.2646 mm
-        const PX_TO_MM    = 25.4 / 96;
-        const imgW_mm     = (canvas.width  / 2) * PX_TO_MM;
-        const imgH_mm     = (canvas.height / 2) * PX_TO_MM;
-
-        // Scale image to fill the content width of the page
-        const fitRatio    = contentW / imgW_mm;
-        const finalW      = contentW;
-        const finalH      = imgH_mm * fitRatio;
-
         const contentH    = pageH - margin * 2;
 
-        if (finalH <= contentH) {
-            // ── Single page ─────────────────────────────────────────────────
-            pdf.addImage(canvas.toDataURL("image/jpeg", 0.95),
-                         "JPEG", margin, margin, finalW, finalH);
-        } else {
-            // ── Multi-page: slice canvas row by row ─────────────────────────
-            // How many canvas px fit on one page?
-            const pageH_px = Math.floor((contentH / finalH) * canvas.height);
-            let yOffset    = 0;
-            let pageNum    = 0;
+        const PX_TO_MM    = 25.4 / 96;
+        // canvas.width is scaled by 3, so we divide by 3 to get screen px
+        const imgW_mm     = (canvas.width  / 3) * PX_TO_MM;
+        const imgH_mm     = (canvas.height / 3) * PX_TO_MM;
 
-            while (yOffset < canvas.height) {
-                if (pageNum > 0) pdf.addPage();
+        // Calculate ratios for both width and height
+        const ratioW      = contentW / imgW_mm;
+        const ratioH      = contentH / imgH_mm;
+        
+        // Use the smaller ratio to ensure it fits perfectly on ONE page
+        const fitRatio    = Math.min(ratioW, ratioH);
+        
+        const finalW      = imgW_mm * fitRatio;
+        const finalH      = imgH_mm * fitRatio;
 
-                const sliceH_px = Math.min(pageH_px, canvas.height - yOffset);
-                const slice      = document.createElement("canvas");
-                slice.width      = canvas.width;
-                slice.height     = sliceH_px;
-                slice.getContext("2d").drawImage(
-                    canvas,
-                    0, yOffset, canvas.width, sliceH_px,
-                    0, 0,       canvas.width, sliceH_px
-                );
+        // Center horizontally
+        const xOffset     = margin + (contentW - finalW) / 2;
+        // Place at top margin
+        const yOffset     = margin;
 
-                const sliceH_mm = (sliceH_px / canvas.height) * finalH;
-                pdf.addImage(slice.toDataURL("image/jpeg", 0.95),
-                             "JPEG", margin, margin, finalW, sliceH_mm);
-
-                yOffset += sliceH_px;
-                pageNum++;
-            }
-        }
+        // Add image with maximum quality
+        pdf.addImage(canvas.toDataURL("image/png"), "PNG", xOffset, yOffset, finalW, finalH, undefined, 'FAST');
 
         // ── 3. Save ────────────────────────────────────────────────────────
         pdf.save(`CDSS_Prescription_${disease.replace(/\s+/g, "_")}_${prescId}.pdf`);

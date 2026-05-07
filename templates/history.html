@@ -21,12 +21,12 @@
             <h2><i class="fa fa-heartbeat"></i> CDSS</h2>
 
             <ul class="nav">
-                <li class="nav-item" onclick="navTo('{{ url_for('main.home') }}')"><i class="fa fa-home"></i> <span>Dashboard</span></li>
-                <li class="nav-item active" onclick="navTo('{{ url_for('main.history') }}')"><i class="fa fa-history"></i> <span>History</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.profile') }}')"><i class="fa fa-user"></i> <span>Profile</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.settings') }}')"><i class="fa fa-cog"></i> <span>Settings</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.help_page') }}')"><i class="fa fa-info-circle"></i> <span>Help</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('auth.logout') }}')" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.home') }}"><i class="fa fa-home"></i> <span>Dashboard</span></li>
+                <li class="nav-item active" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.history') }}"><i class="fa fa-history"></i> <span>History</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.profile') }}"><i class="fa fa-user"></i> <span>Profile</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.settings') }}"><i class="fa fa-cog"></i> <span>Settings</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.help_page') }}"><i class="fa fa-info-circle"></i> <span>Help</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('auth.logout') }}" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
             </ul>
 
             <div class="nav-controls">
@@ -99,6 +99,23 @@
             <span class="close-modal" onclick="closeModal()" title="Close">&times;</span>
             <h2 id="modalDiseaseHeader" style="margin-top: 0; color: var(--primary);"></h2>
             <p id="modalDate" style="color: #64748b; font-size: 0.9rem;"></p>
+            
+            <!-- Patient Details in Modal -->
+            <div id="modalPatientInfo" style="background: rgba(var(--primary-rgb), 0.05); padding: 16px; border-radius: 12px; margin: 20px 0; font-size: 0.9rem; border: 1px solid rgba(var(--primary-rgb), 0.1);">
+                <h4 style="margin: 0 0 12px 0; color: var(--primary); display: flex; align-items: center; gap: 8px;">
+                    <i class="fa fa-user-medical"></i> Patient Information
+                </h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div><strong>Name:</strong> <span id="modalPatientName">--</span></div>
+                    <div><strong>Patient ID:</strong> <span id="modalPatientId">--</span></div>
+                    <div><strong>DOB:</strong> <span id="modalPatientDob">--</span></div>
+                    <div><strong>Weight:</strong> <span id="modalPatientWeight">--</span> kg</div>
+                </div>
+                <div style="margin-top: 12px; color: var(--error); font-weight: 600;">
+                    <strong>Allergies:</strong> <span id="modalPatientAllergies">--</span>
+                </div>
+            </div>
+
             <hr style="border: none; border-top: 1px solid rgba(0,0,0,0.08); margin: 20px 0;">
             <h4 style="margin-bottom: 8px;">Diagnosis</h4>
             <p id="modalDisease" style="font-weight: 600; font-size: 1.1rem;"></p>
