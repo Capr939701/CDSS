@@ -1,6 +1,6 @@
 # AI-Powered Clinical Decision Support System (CDSS)
 
-**Version:** v2.5.0-STABLE | **Build:** May 2026 | **Status:** Active development
+**Version:** v2.6.0-PRO | **Build:** May 2026 | **Status:** Active development (Hardened)
 
 ---
 
@@ -90,12 +90,10 @@ Data Layer (cdss.db, model.pkl, prescriptions/)
 
 ## Recent fixes & updates (May 2026)
 
-- **Feature:** Implemented **Patient Intake Panel** to capture demographics and clinical vitals.
-- **Database:** Expanded `predictions` schema to persist 7+ new patient-specific fields.
-- **PDF Optimization:** Fixed PDF generation to ensure a **single-page A4 fit** and high-contrast legibility.
-- **UI Refresh:** Removed AI watermarks and darkened prescription colors for professional printing.
-- **Data Safety:** Added automated database migration logic for seamless schema updates.
-- **History Enhancement:** Updated view modals to display full patient profiles for historical records.
+- **Security Hardening:** Implemented strict user data isolation in API handlers (`/api/history`, `/api/download_prescription`). Users can no longer access records belonging to other accounts.
+- **Demonstration Mode:** Prefilled the Login and Registration portals with demonstration credentials (**JohnDoe** / **john123**) for easier presentation flow.
+- **Portal Optimization:** Simplified the registration workflow for demonstration by redirecting "Register Now" directly to the prefilled Login portal.
+- **Database Refactoring:** Cleaned up redundant accounts and standardized the demonstration environment.
 
 ---
 
@@ -111,6 +109,11 @@ pip install flask flask-login flask-caching scikit-learn pandas numpy fpdf2
 python app.py
 ```
 Default URL: **http://127.0.0.1:5000**
+
+### Demo Credentials
+| Username | Password |
+| :--- | :--- |
+| `JohnDoe` | `john123` |
 
 ---
 

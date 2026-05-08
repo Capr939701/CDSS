@@ -707,8 +707,6 @@ body.disable-animations *::after {
 }
 
 .pdf-export-mode * {
-    color: #000000 !important;
-    border-color: #000000 !important;
     text-shadow: none !important;
     box-shadow: none !important;
 }
@@ -723,5 +721,5 @@ body.disable-animations *::after {
 }
 
 .pdf-export-mode #progressFill {
-    background: #000000 !important;
+    background: var(--primary) !important;
 }

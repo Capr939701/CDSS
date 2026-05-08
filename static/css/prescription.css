@@ -34,6 +34,32 @@
     animation: slideInPresc 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Rx icon: compact to preserve horizontal space on A4 */
+.rx-symbol {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #0f172a;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    line-height: 1;
+    color: #0f172a;
+    margin-top: 12px;
+    margin-right: 12px;
+    flex: 0 0 20px;
+}
+
+/* PDF/Canvas capture tuning (keep reference-like grayscale, but preserve fills). */
+.prescription-card.pdf-export-mode * ,
+#prescriptionPaper.pdf-export-mode * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
 @keyframes slideInPresc {
     from { opacity: 0; transform: translateY(30px) rotateX(-5deg); }
     to { opacity: 1; transform: translateY(0) rotateX(0); }

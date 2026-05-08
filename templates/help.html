@@ -22,12 +22,12 @@
             </div>
 
             <ul class="nav">
-                <li class="nav-item" onclick="navTo('{{ url_for('main.home') }}')"><i class="fa fa-home"></i> <span>Dashboard</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.history') }}')"><i class="fa fa-history"></i> <span>History</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.profile') }}')"><i class="fa fa-user"></i> <span>Profile</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('main.settings') }}')"><i class="fa fa-cog"></i> <span>Settings</span></li>
-                <li class="nav-item active" onclick="navTo('{{ url_for('main.help_page') }}')"><i class="fa fa-info-circle"></i> <span>Help</span></li>
-                <li class="nav-item" onclick="navTo('{{ url_for('auth.logout') }}')" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.home') }}"><i class="fa fa-home"></i> <span>Dashboard</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.history') }}"><i class="fa fa-history"></i> <span>History</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.profile') }}"><i class="fa fa-user"></i> <span>Profile</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.settings') }}"><i class="fa fa-cog"></i> <span>Settings</span></li>
+                <li class="nav-item active" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.help_page') }}"><i class="fa fa-info-circle"></i> <span>Help</span></li>
+                <li class="nav-item" onclick="navTo(this.dataset.url)" data-url="{{ url_for('auth.logout') }}" style="color: var(--error);"><i class="fa fa-sign-out-alt"></i> <span>Logout</span></li>
             </ul>
 
             <div class="nav-controls">
@@ -70,51 +70,51 @@
                             </div>
 
                             <div class="faq-item">
-                                <button class="faq-question">
+                                <button class="faq-question" aria-expanded="false" aria-controls="faq2">
                                     Is my medical data stored securely?
                                     <i class="fa fa-chevron-down"></i>
                                 </button>
-                                <div class="faq-answer">
+                                <div class="faq-answer" id="faq2">
                                     Yes, all data is stored locally in an encrypted database. We do not transmit patient-identifiable information over the internet without explicit authorization.
                                 </div>
                             </div>
 
                             <div class="faq-item">
-                                <button class="faq-question">
+                                <button class="faq-question" aria-expanded="false" aria-controls="faq3">
                                     How accurate are the predictions?
                                     <i class="fa fa-chevron-down"></i>
                                 </button>
-                                <div class="faq-answer">
+                                <div class="faq-answer" id="faq3">
                                     Our model currently maintains a 98.4% accuracy score on validated test sets. However, it should only be used as a support tool by qualified medical professionals.
                                 </div>  
                             </div>
 
                             <div class="faq-item">
-                                <button class="faq-question">
+                                <button class="faq-question" aria-expanded="false" aria-controls="faq4">
                                     Can I export reports as PDF?
                                     <i class="fa fa-chevron-down"></i>
                                 </button>
-                                <div class="faq-answer">
+                                <div class="faq-answer" id="faq4">
                                     Absolutely. Once a diagnosis is made, click the "Download Prescription" button to generate a professional PDF report. All generated reports are also archived in your history for 24/7 access.
                                 </div>
                             </div>
 
                             <div class="faq-item">
-                                <button class="faq-question">
+                                <button class="faq-question" aria-expanded="false" aria-controls="faq5">
                                     What should I do if a symptom is not listed?
                                     <i class="fa fa-chevron-down"></i>
                                 </button>
-                                <div class="faq-answer">
+                                <div class="faq-answer" id="faq5">
                                     If a critical symptom is missing, please consult the "Advanced Diagnostics" section or contact system administration. Remember, this tool is a support system and should be used alongside clinical observation.
                                 </div>
                             </div>
 
                             <div class="faq-item">
-                                <button class="faq-question">
+                                <button class="faq-question" aria-expanded="false" aria-controls="faq6">
                                     How do I reset my diagnostic history?
                                     <i class="fa fa-chevron-down"></i>
                                 </button>
-                                <div class="faq-answer">
+                                <div class="faq-answer" id="faq6">
                                     You can clear your entire history from the "History" page using the "Clear All" button. Please note that this action is permanent and cannot be reversed.
                                 </div>
                             </div>
@@ -124,17 +124,17 @@
                     <div class="card">
                         <h3><i class="fa fa-book-open" style="color: var(--primary);"></i> Tutorials & Guides</h3>
                         <div class="support-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px;">
-                            <div class="stat-card" style="cursor: pointer; padding: 24px;" onclick="window.location.href='{{ url_for('main.tutorial_page', topic='getting-started') }}';">
+                            <div class="stat-card" style="cursor: pointer; padding: 24px;" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.tutorial_page', topic='getting-started') }}">
                                 <i class="fa fa-rocket" style="font-size: 1.8rem; margin-bottom: 12px; display: block; color: var(--primary);"></i>
                                 <h4 style="margin: 0 0 8px 0; font-size: 1.1rem;">Getting Started</h4>
                                 <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Learn the basics of CDSS</p>
                             </div>
-                            <div class="stat-card" style="cursor: pointer; padding: 24px;" onclick="window.location.href='{{ url_for('main.tutorial_page', topic='using-checker') }}';">
+                            <div class="stat-card" style="cursor: pointer; padding: 24px;" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.tutorial_page', topic='using-checker') }}">
                                 <i class="fa fa-stethoscope" style="font-size: 1.8rem; margin-bottom: 12px; display: block; color: var(--primary);"></i>
                                 <h4 style="margin: 0 0 8px 0; font-size: 1.1rem;">Using Checker</h4>
                                 <p style="margin: 0; font-size: 0.9rem; color: #64748b;">How to select symptoms</p>
                             </div>
-                            <div class="stat-card" style="cursor: pointer; padding: 24px;" onclick="window.location.href='{{ url_for('main.tutorial_page', topic='viewing-history') }}';">
+                            <div class="stat-card" style="cursor: pointer; padding: 24px;" onclick="navTo(this.dataset.url)" data-url="{{ url_for('main.tutorial_page', topic='viewing-history') }}">
                                 <i class="fa fa-history" style="font-size: 1.8rem; margin-bottom: 12px; display: block; color: var(--primary);"></i>
                                 <h4 style="margin: 0 0 8px 0; font-size: 1.1rem;">Viewing History</h4>
                                 <p style="margin: 0; font-size: 0.9rem; color: #64748b;">Managing past reports</p>
@@ -178,7 +178,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+            
             <footer class="cdss-footer">
                 <div class="footer-top">
                     <div class="footer-brand">
@@ -224,6 +224,7 @@
                 
                 // Close others
                 document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                document.querySelectorAll('.faq-question').forEach(b => b.setAttribute('aria-expanded', 'false'));
                 
                 // Toggle current
                 if (!isActive) {

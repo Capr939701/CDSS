@@ -197,20 +197,17 @@
 
                 <div class="prescription-wrapper">
                     <div class="prescription-card" id="prescriptionPaper">
-                        <!-- Top border like the image -->
-                        <div style="height: 12px; background: #1e3a8a; width: 100%;"></div>
-
-                        <div style="padding: 2.5rem 3rem;">
+                        <div style="padding: 2.5rem 3rem; position: relative;">
                             <!-- Header -->
-                            <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #1e3a8a; padding-bottom: 1.5rem;">
+                            <div style="position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #94a3b8; padding-bottom: 1.5rem;">
                                 <div style="display: flex; align-items: center; gap: 12px;">
-                                    <i class="fa-solid fa-staff-snake" style="font-size: 3rem; color: #1e3a8a;"></i>
+                                    <i class="fa-solid fa-staff-snake" style="font-size: 3rem; color: #0f172a; opacity: 0.75;"></i>
                                     <div>
-                                        <h2 style="margin: 0; color: #1e3a8a; font-family: serif; font-size: 2rem; font-weight: normal; letter-spacing: 1px;">CITYVIEW</h2>
-                                        <div style="font-size: 0.85rem; letter-spacing: 2px; color: #1e3a8a; font-weight: bold;">MEDICAL CLINIC</div>
+                                        <h2 style="margin: 0; color: #0f172a; font-family: serif; font-size: 2rem; font-weight: 600; letter-spacing: 1px;">CITYVIEW</h2>
+                                        <div style="font-size: 0.85rem; letter-spacing: 2px; color: #475569; font-weight: 700;">MEDICAL CLINIC</div>
                                     </div>
                                 </div>
-                                <div style="text-align: right; font-size: 0.9rem; line-height: 1.5; color: #1e293b;">
+                                <div style="text-align: right; font-size: 0.9rem; line-height: 1.5; color: #334155;">
                                     <strong style="font-size: 1rem;">Dr. ELIZABETH WRIGHT, MD, FACP</strong><br>
                                     License No: 9876543<br>
                                     123 Health Ave<br>
@@ -222,32 +219,35 @@
                             </div>
 
                             <!-- Title -->
-                            <div style="text-align: center; margin: 1.5rem 0;">
-                                <h1 style="font-family: serif; font-size: 1.6rem; letter-spacing: 2px; margin: 0; color: #0f172a;">PRESCRIPTION</h1>
+                            <div style="position: relative; z-index: 1; text-align: center; margin: 1.5rem 0;">
+                                <h1 style="font-family: serif; font-size: 1.8rem; letter-spacing: 3px; margin: 0; color: #0f172a; font-weight: 700;">PRESCRIPTION</h1>
                             </div>
 
                             <!-- Patient Info -->
-                            <div style="background: #cbd5e1; padding: 6px 15px; font-weight: bold; font-size: 0.9rem; margin-bottom: 1.5rem; color: #0f172a;">PATIENT INFORMATION</div>
+                            <div style="position: relative; z-index: 1; background: #e2e8f0; padding: 6px 15px; font-weight: 700; font-size: 0.9rem; margin-bottom: 1.5rem; color: #334155;">PATIENT INFORMATION</div>
                             
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; font-size: 1rem; margin-bottom: 1.2rem; color: #0f172a;">
+                            <div style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; font-size: 1rem; margin-bottom: 1.2rem; color: #334155;">
                                 <div>Patient Name: <span id="patientName" style="border-bottom: 2px solid #0f172a; display: inline-block; min-width: 250px; font-weight: 600;">Anonymous</span></div>
                                 <div>Patient No: <span id="patientId" style="border-bottom: 2px solid #0f172a; display: inline-block; min-width: 150px; font-weight: 600;">ID-000000</span></div>
                             </div>
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; font-size: 1rem; margin-bottom: 2rem; color: #0f172a;">
+                            <div style="position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; font-size: 1rem; margin-bottom: 2rem; color: #334155;">
                                 <div>Date of Birth: <span id="patientAgeGender" style="border-bottom: 2px solid #0f172a; display: inline-block; min-width: 150px; font-weight: 600;">32Y / Male</span></div>
                                 <div>Date: <span id="currentDate" style="border-bottom: 2px solid #0f172a; display: inline-block; min-width: 150px; font-weight: 600;">--/--/----</span></div>
                             </div>
 
-                            <div style="border-bottom: 2px solid #94a3b8; margin-bottom: 1.5rem;"></div>
+                            <div style="position: relative; z-index: 1; border-bottom: 2px solid #94a3b8; margin-bottom: 1.5rem;"></div>
 
                             <!-- Rx Body -->
-                            <div style="display: flex; gap: 1.5rem; margin-bottom: 2rem;">
-                                <div style="font-size: 5rem; font-family: serif; line-height: 1; color: #0f172a;">&#8471;</div>
+                            <div style="position: relative; z-index: 1; display: flex; gap: 1.5rem; margin-bottom: 2rem; align-items: flex-start;">
+                                <!-- Small circled P like reference -->
+                                <div class="rx-symbol" aria-hidden="true">
+                                    P
+                                </div>
                                 <div style="flex: 1;">
-                                    <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; color: #0f172a;">
+                                    <table style="width: 100%; border-collapse: collapse; margin-top: 0.75rem; color: #0f172a;">
                                         <thead>
-                                            <tr style="text-align: left; font-size: 0.9rem; font-weight: bold; color: #1e293b;">
-                                                <th style="padding-bottom: 12px; border-bottom: 2px solid #0f172a;">MEDICATION & STRENGTH</th>
+                                            <tr style="text-align: left; font-size: 0.9rem; font-weight: 800; color: #0f172a;">
+                                                <th style="padding-bottom: 12px; border-bottom: 2px solid #0f172a;">MEDICATION &amp; STRENGTH</th>
                                                 <th style="padding-bottom: 12px; border-bottom: 2px solid #0f172a;">SIG (Instructions/Dosage)</th>
                                                 <th style="padding-bottom: 12px; border-bottom: 2px solid #0f172a;">QUANTITY</th>
                                             </tr>
@@ -263,12 +263,12 @@
                                 </div>
                             </div>
 
-                            <div style="font-size: 0.9rem; margin-bottom: 2rem; color: #0f172a;">Refills: <span style="border-bottom: 1px solid #0f172a; display: inline-block; width: 40px; text-align: center;">0</span> times <span style="border-bottom: 1px solid #0f172a; display: inline-block; width: 300px;"></span></div>
+                            <div style="position: relative; z-index: 1; font-size: 0.9rem; margin-bottom: 2rem; color: #334155;">Refills: <span style="border-bottom: 1px solid #0f172a; display: inline-block; width: 40px; text-align: center; color: #0f172a;">0</span> times <span style="border-bottom: 1px solid #0f172a; display: inline-block; width: 300px;"></span></div>
                             
-                            <div style="border-bottom: 2px solid #94a3b8; margin-bottom: 1.5rem;"></div>
+                            <div style="position: relative; z-index: 1; border-bottom: 2px solid #94a3b8; margin-bottom: 1.5rem;"></div>
 
                             <!-- Instructions & Notes -->
-                            <div style="margin-bottom: 2.5rem; font-size: 1rem; color: #0f172a;">
+                            <div style="position: relative; z-index: 1; margin-bottom: 2.5rem; font-size: 1rem; color: #0f172a;">
                                 <div style="margin-bottom: 20px; display: flex; align-items: baseline; gap: 10px;">
                                     <strong style="font-size: 1.1rem;">Diagnosis/Chief Complaint:</strong> 
                                     <span id="displayDisease" style="border-bottom: 2px solid #0f172a; flex: 1; display: inline-block; font-weight: 600; padding-bottom: 2px;">--</span>

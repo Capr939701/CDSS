@@ -182,7 +182,7 @@
                 <label>Username</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-user"></i>
-                    <input type="text" name="username" value="JohnDoe" placeholder="Enter your username" required autocomplete="username">
+                    <input type="text" name="username" placeholder="Enter your username" value="JohnDoe" required autocomplete="username">
                 </div>
             </div>
 
@@ -190,7 +190,7 @@
                 <label>Password</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-lock"></i>
-                    <input type="password" name="password" id="password" value="john123" placeholder="••••••••" required autocomplete="current-password">
+                    <input type="password" name="password" id="password" placeholder="••••••••" value="john123" required autocomplete="current-password">
                     <i class="fa-solid fa-eye" id="togglePassword"></i>
                 </div>
             </div>
@@ -209,6 +209,10 @@
             </div>
           {% endif %}
         {% endwith %}
+
+        <p class="footer-note">
+            Don't have an account? <a href="{{ url_for('auth.register') }}" style="color: var(--primary); text-decoration: none; font-weight: 600;">Register here</a>
+        </p>
 
         <p class="footer-note">
             Secure connection enabled <i class="fa-solid fa-shield-halved"></i>

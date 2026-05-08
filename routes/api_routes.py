@@ -17,7 +17,7 @@ def get_status():
     return success_response({
         "status": "online",
         "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "version": "2.4.0-pro"
+        "version": "2.5.0-pro"
     })
 
 @api_bp.route("/download_prescription", methods=["GET"])
@@ -29,19 +29,19 @@ def download_prescription():
             logger.warning("Download attempted without ID.")
             return error_response("Missing ID", 400)
         
-        # Fetch from DB
-        history = db_service.get_history()
+        # Fetch from DB (filtered by current user)
+        history = db_service.get_history(user_id=current_user.id)
         item = next((x for x in history if str(x["id"]) == str(prediction_id)), None)
         if not item:
-            logger.warning(f"Download attempted for non-existent ID: {prediction_id}")
-            return error_response("Record not found", 404)
+            logger.warning(f"Download attempted for non-existent or unauthorized ID: {prediction_id} by User {current_user.id}")
+            return error_response("Record not found or access denied", 404)
             
         # Generate PDF bytes
         pdf_content = PrescriptionService.generate_pdf(item)
         
         response = make_response(pdf_content)
         response.headers.set('Content-Type', 'application/pdf')
-        response.headers.set('Content-Disposition', 'attachment', filename=f"Prescription_CDSS_{prediction_id}.pdf")
+        response.headers.set('Content-Disposition', 'attachment', filename=f"Official_Prescription_{prediction_id}.pdf")
         logger.info(f"PDF download successful for ID: {prediction_id}")
         return response
     except Exception as e:
@@ -53,7 +53,8 @@ def download_prescription():
 @time_function
 def get_history():
     try:
-        history = db_service.get_history()
+        # Only return history for the logged-in user
+        history = db_service.get_history(user_id=current_user.id)
         return success_response(history)
     except Exception as e:
         logger.exception(f"History Fetch Error: {e}")
@@ -63,11 +64,12 @@ def get_history():
 @login_required
 def get_single_history(prediction_id):
     try:
-        history = db_service.get_history()
+        # Filter by current user
+        history = db_service.get_history(user_id=current_user.id)
         item = next((x for x in history if x["id"] == prediction_id), None)
         if item:
             return success_response(item)
-        return error_response("Not found", 404)
+        return error_response("Not found or access denied", 404)
     except Exception as e:
         logger.exception(f"Single History Fetch Error (ID: {prediction_id}): {e}")
         return error_response(str(e), 500)
@@ -167,7 +169,7 @@ def get_profile():
 @login_required
 def get_system_info():
     return success_response({
-        "version": "2.4.0-pro",
+        "version": "2.5.0-pro",
         "model_type": "Random Forest Classifier (Ensemble)",
         "last_update": "2026-04-30",
         "developer": "Ravigovinda (AI Internship Project)",

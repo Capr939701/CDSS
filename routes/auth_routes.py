@@ -26,6 +26,31 @@ def login():
         
     return render_template("login.html")
 
+@auth_bp.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        username = request.form.get("username")
+        password = request.form.get("password")
+        confirm_password = request.form.get("confirm_password")
+        
+        if password != confirm_password:
+            flash("Passwords do not match!", "error")
+            return render_template("register.html")
+            
+        if db_service.get_user_by_username(username):
+            flash("Username already exists!", "error")
+            return render_template("register.html")
+            
+        hashed_pw = generate_password_hash(password)
+        if db_service.create_user(username, hashed_pw):
+            flash("Registration successful! Please login.", "success")
+            logger.info(f"New user registered: {username}")
+            return redirect(url_for("auth.login"))
+        else:
+            flash("An error occurred during registration.", "error")
+            
+    return render_template("register.html")
+
 @auth_bp.route("/logout")
 @login_required
 def logout():
@@ -37,7 +62,6 @@ def logout():
 @auth_bp.route("/init-admin")
 def init_admin():
     users_to_create = [
-        ("admin", "admin123"),
         ("JohnDoe", "john123")
     ]
     created = []
