@@ -6,7 +6,7 @@
 
 ## Project Overview
 
-The **Clinical Decision Support System (CDSS)** is a Flask web application designed for clinical decision support. It collects patient-reported symptoms and vital signs, runs a **Random Forest** classifier (`scikit-learn`), and generates structured medical prescriptions with secure history management and single-page PDF export.
+The **Clinical Decision Support System (CDSS)** is a full-stack web application built with a **Python (Flask + scikit-learn)** backend and a **Vanilla JavaScript** frontend for clinical decision support. It collects patient-reported symptoms and vital signs, runs a **Random Forest** classifier (`scikit-learn`), and generates structured medical prescriptions with secure history management and single-page PDF export.
 
 > **Disclaimer:** This build is for **education and demonstration only**. It is not a medical device and must not be used for real medical diagnosis or treatment.
 
