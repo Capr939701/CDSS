@@ -145,11 +145,8 @@ cython_debug/
 
 # CDSS Specific
 cdss.db
+database/
 prescriptions/
 logs/
 downloads/
 scratch/
-model.pkl
-dataset/
-model/
-models/
